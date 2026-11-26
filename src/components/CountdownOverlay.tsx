@@ -1,0 +1,152 @@
+'use client';
+
+import { useEffect, useState } from 'react';
+import { motion } from 'framer-motion';
+import { couple } from '@/data/weddingData';
+
+interface TimeLeft {
+  days: number;
+  hours: number;
+  minutes: number;
+  seconds: number;
+}
+
+function getTimeLeft(): TimeLeft {
+  const diff = couple.weddingDate.getTime() - Date.now();
+  if (diff <= 0) return { days: 0, hours: 0, minutes: 0, seconds: 0 };
+  return {
+    days: Math.floor(diff / (1000 * 60 * 60 * 24)),
+    hours: Math.floor((diff / (1000 * 60 * 60)) % 24),
+    minutes: Math.floor((diff / (1000 * 60)) % 60),
+    seconds: Math.floor((diff / 1000) % 60),
+  };
+}
+
+interface CountdownOverlayProps {
+  onBack: () => void;
+}
+
+export function CountdownOverlay({ onBack }: CountdownOverlayProps) {
+  const [timeLeft, setTimeLeft] = useState<TimeLeft>(getTimeLeft());
+
+  useEffect(() => {
+    const timer = setInterval(() => setTimeLeft(getTimeLeft()), 1000);
+    return () => clearInterval(timer);
+  }, []);
+
+  const units = [
+    { label: 'Days', value: timeLeft.days },
+    { label: 'Hours', value: timeLeft.hours },
+    { label: 'Minutes', value: timeLeft.minutes },
+    { label: 'Seconds', value: timeLeft.seconds },
+  ];
+
+  return (
+    <motion.div
+      initial={{ opacity: 0, y: 40 }}
+      animate={{ opacity: 1, y: 0 }}
+      exit={{ opacity: 0, y: 40 }}
+      transition={{ duration: 0.5 }}
+      className="min-h-screen flex flex-col"
+      style={{ background: '#6B7028' }}
+    >
+      {/* Paper grain */}
+      <div
+        className="absolute inset-0 opacity-20 pointer-events-none"
+        style={{
+          backgroundImage: `url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.5'/%3E%3C/svg%3E")`,
+        }}
+      />
+
+      {/* Back button */}
+      <div className="relative z-10 p-6">
+        <button
+          onClick={onBack}
+          className="text-[11px] tracking-[0.25em] uppercase flex items-center gap-2 opacity-70 hover:opacity-100 transition-opacity"
+          style={{ color: '#FAF7F2', fontFamily: 'serif' }}
+        >
+          ← Go Back
+        </button>
+      </div>
+
+      {/* Content */}
+      <div className="relative z-10 flex-1 flex flex-col items-center justify-center px-6 pb-12">
+        {/* Top flourish */}
+        <div className="mb-8 flex flex-col items-center gap-3">
+          <div className="text-3xl">🌿</div>
+          <p
+            className="text-[10px] tracking-[0.4em] uppercase"
+            style={{ color: '#D4AF37', fontFamily: 'serif' }}
+          >
+            Counting Down To
+          </p>
+          <h2
+            className="text-3xl italic text-center"
+            style={{ color: '#FAF7F2', fontFamily: 'Georgia, serif' }}
+          >
+            {couple.groomName} &amp; {couple.brideName}
+          </h2>
+          <p
+            className="text-sm tracking-widest"
+            style={{ color: '#D4AF37', fontFamily: 'serif' }}
+          >
+            {couple.weddingDateFormatted}
+          </p>
+        </div>
+
+        {/* Countdown grid */}
+        <div className="grid grid-cols-2 gap-4 w-full max-w-xs">
+          {units.map(({ label, value }, i) => (
+            <motion.div
+              key={label}
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: i * 0.1 + 0.2 }}
+              className="flex flex-col items-center justify-center py-6 px-4 relative"
+              style={{
+                background: 'rgba(243,239,234,0.08)',
+                border: '1px solid rgba(212,175,55,0.3)',
+              }}
+            >
+              {/* Corner ornaments */}
+              <span className="absolute top-1 left-1 text-[8px]" style={{ color: '#D4AF37' }}>✦</span>
+              <span className="absolute top-1 right-1 text-[8px]" style={{ color: '#D4AF37' }}>✦</span>
+
+              <motion.span
+                key={value}
+                initial={{ y: -10, opacity: 0 }}
+                animate={{ y: 0, opacity: 1 }}
+                transition={{ duration: 0.3 }}
+                className="text-5xl font-bold tabular-nums"
+                style={{ color: '#FAF7F2', fontFamily: 'Georgia, serif' }}
+              >
+                {String(value).padStart(2, '0')}
+              </motion.span>
+              <span
+                className="text-[9px] tracking-[0.3em] uppercase mt-2"
+                style={{ color: '#D4AF37', fontFamily: 'serif' }}
+              >
+                {label}
+              </span>
+            </motion.div>
+          ))}
+        </div>
+
+        {/* Bottom note */}
+        <p
+          className="mt-10 text-center text-sm italic max-w-xs"
+          style={{ color: 'rgba(243,239,234,0.6)', fontFamily: 'Georgia, serif' }}
+        >
+          &ldquo;Every second brings us closer to forever&rdquo;
+        </p>
+
+        {/* Floral decoration */}
+        <div className="mt-8 flex items-center gap-4 opacity-40">
+          <div className="h-px flex-1" style={{ background: '#D4AF37' }} />
+          <span style={{ color: '#D4AF37' }}>✿</span>
+          <div className="h-px flex-1" style={{ background: '#D4AF37' }} />
+        </div>
+      </div>
+    </motion.div>
+  );
+}
