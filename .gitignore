@@ -39,3 +39,9 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# audio
+wedding-theme.mp3
+
+# images
+/public/images/

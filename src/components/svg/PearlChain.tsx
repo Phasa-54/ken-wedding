@@ -1,3 +1,5 @@
+const round = (n: number) => Math.round(n * 100) / 100;
+
 // Pearl chain / strand SVG divider
 export function PearlChain({
   width = 280,
@@ -34,16 +36,16 @@ export function PearlChain({
       />
       {/* Pearls */}
       {Array.from({ length: pearlCount }).map((_, i) => {
-        const cx = spacing * (i + 1);
+        const cx = round(spacing * (i + 1));
         const r = i % 3 === 1 ? 5 : 4;
         return (
           <g key={i}>
             <circle cx={cx} cy="12" r={r} fill={pearlColor} opacity="0.9" />
             {/* Pearl highlight */}
             <circle
-              cx={cx - r * 0.3}
-              cy={12 - r * 0.3}
-              r={r * 0.3}
+              cx={round(cx - r * 0.3)}
+              cy={round(12 - r * 0.3)}
+              r={round(r * 0.3)}
               fill="white"
               opacity="0.7"
             />

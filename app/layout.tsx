@@ -2,12 +2,12 @@ import type { Metadata } from 'next';
 import './globals.css';
 
 export const metadata: Metadata = {
-  title: 'Kenneth & Larissa — Wedding Invitation',
+  title: 'Ken & Uus — Wedding Invitation',
   description:
-    'You are warmly invited to celebrate the marriage of Kenneth and Larissa at Lake Como, Italy on 09 · 07 · 28.',
+    'You are warmly invited to celebrate the marriage of Ken and Uus at Keraton Ngayogyakarta Hadiningrat, Yogyakarta on 21 · 09 · 26.',
   openGraph: {
-    title: 'Kenneth & Larissa — Wedding Invitation',
-    description: 'Lake Como, Italy · 09 · 07 · 28',
+    title: 'Ken & Uus — Wedding Invitation',
+    description: 'Keraton Ngayogyakarta Hadiningrat, Yogyakarta · 21 · 09 · 26',
     type: 'website',
   },
 };

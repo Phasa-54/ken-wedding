@@ -3,20 +3,20 @@
 // ============================================================
 
 export const couple = {
-  groomName: "Kenneth",
-  brideName: "Larissa",
+  groomName: "Ken",
+  brideName: "Uus",
   groomInitial: "K",
-  brideInitial: "L",
-  monogram: "K & L",
-  weddingDate: new Date("2028-07-09T14:00:00"),        // 09.07.28
-  weddingDateFormatted: "09 · 07 · 28",
-  venue: "Villa del Balbianello",
-  location: "LAKE COMO, ITALY",
-  venueAddress: "Via Comoedia, 5, 22016 Lenno CO, Italy",
+  brideInitial: "U",
+  monogram: "K & U",
+  weddingDate: new Date("2026-12-21T09:00:00"),        // 09.07.28
+  weddingDateFormatted: "21 · 12 · 26",
+  venue: "Keraton Ngayogyakarta Hadiningrat",
+  location: "Yogyakarta, Indonesia",
+  venueAddress: "Jl. Rotowijayan No.1, Panembahan, Kec. Kraton, Kota Yogyakarta, Daerah Istimewa Yogyakarta 55131",
   googleMapsUrl:
-    "https://maps.google.com/?q=Villa+del+Balbianello+Lake+Como+Italy",
-  ceremonyTime: "14:00",
-  receptionTime: "17:30",
+    "https://maps.google.com/",
+  ceremonyTime: "09:00",
+  receptionTime: "13:30",
 };
 
 export const schedule = [
@@ -45,7 +45,7 @@ export const storyMilestones = [
     year: "2019",
     caption: "First met at a vineyard in Tuscany",
     image:
-      "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&h=500&fit=crop&auto=format",
+      "/images/pic1.png",
     tilt: -3,
   },
   {
@@ -53,7 +53,7 @@ export const storyMilestones = [
     year: "2020",
     caption: "Morning coffee became our favourite ritual",
     image:
-      "https://images.unsplash.com/photo-1529636798458-92182e662485?w=400&h=500&fit=crop&auto=format",
+      "/images/pic2.png",
     tilt: 2,
   },
   {

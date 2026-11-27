@@ -1,3 +1,5 @@
+const round = (n: number) => Math.round(n * 100) / 100;
+
 // WaxSeal SVG — embossed monogram stamp
 export function WaxSeal({
   monogram = "K & L",
@@ -23,10 +25,10 @@ export function WaxSeal({
         const angle = (i / 24) * Math.PI * 2;
         const innerR = 52;
         const outerR = i % 2 === 0 ? 58 : 55;
-        const x1 = 60 + Math.cos(angle) * innerR;
-        const y1 = 60 + Math.sin(angle) * innerR;
-        const x2 = 60 + Math.cos(angle) * outerR;
-        const y2 = 60 + Math.sin(angle) * outerR;
+        const x1 = round(60 + Math.cos(angle) * innerR);
+        const y1 = round(60 + Math.sin(angle) * innerR);
+        const x2 = round(60 + Math.cos(angle) * outerR);
+        const y2 = round(60 + Math.sin(angle) * outerR);
         return (
           <line
             key={i}
@@ -80,8 +82,8 @@ export function WaxSeal({
         return (
           <circle
             key={i}
-            cx={60 + Math.cos(rad) * 44}
-            cy={60 + Math.sin(rad) * 44}
+            cx={round(60 + Math.cos(rad) * 44)}
+            cy={round(60 + Math.sin(rad) * 44)}
             r="1.5"
             fill={goldColor}
             opacity="0.7"

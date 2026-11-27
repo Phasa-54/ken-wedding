@@ -1,3 +1,5 @@
+const round = (n: number) => Math.round(n * 100) / 100;
+
 // Botanical SVG cutouts — dahlia, calla lily, anthurium, amaranthus
 export function Dahlia({
   size = 80,
@@ -19,14 +21,14 @@ export function Dahlia({
       {/* Petals */}
       {Array.from({ length: 12 }).map((_, i) => {
         const angle = (i / 12) * Math.PI * 2;
-        const x1 = 40 + Math.cos(angle) * 8;
-        const y1 = 40 + Math.sin(angle) * 8;
-        const x2 = 40 + Math.cos(angle) * 32;
-        const y2 = 40 + Math.sin(angle) * 32;
-        const cp1x = 40 + Math.cos(angle + 0.4) * 20;
-        const cp1y = 40 + Math.sin(angle + 0.4) * 20;
-        const cp2x = 40 + Math.cos(angle - 0.4) * 20;
-        const cp2y = 40 + Math.sin(angle - 0.4) * 20;
+        const x1 = round(40 + Math.cos(angle) * 8);
+        const y1 = round(40 + Math.sin(angle) * 8);
+        const x2 = round(40 + Math.cos(angle) * 32);
+        const y2 = round(40 + Math.sin(angle) * 32);
+        const cp1x = round(40 + Math.cos(angle + 0.4) * 20);
+        const cp1y = round(40 + Math.sin(angle + 0.4) * 20);
+        const cp2x = round(40 + Math.cos(angle - 0.4) * 20);
+        const cp2y = round(40 + Math.sin(angle - 0.4) * 20);
         return (
           <path
             key={i}
@@ -39,20 +41,22 @@ export function Dahlia({
       {/* Inner petals */}
       {Array.from({ length: 8 }).map((_, i) => {
         const angle = (i / 8) * Math.PI * 2 + 0.2;
-        const x1 = 40 + Math.cos(angle) * 5;
-        const y1 = 40 + Math.sin(angle) * 5;
-        const x2 = 40 + Math.cos(angle) * 18;
-        const y2 = 40 + Math.sin(angle) * 18;
+        const x1 = round(40 + Math.cos(angle) * 5);
+        const y1 = round(40 + Math.sin(angle) * 5);
+        const x2 = round(40 + Math.cos(angle) * 18);
+        const y2 = round(40 + Math.sin(angle) * 18);
+        const cx = round((x1 + x2) / 2);
+        const cy = round((y1 + y2) / 2);
         return (
           <ellipse
             key={i}
-            cx={(x1 + x2) / 2}
-            cy={(y1 + y2) / 2}
+            cx={cx}
+            cy={cy}
             rx="4"
             ry="8"
             fill={color}
             opacity="0.7"
-            transform={`rotate(${(i / 8) * 360} ${(x1 + x2) / 2} ${(y1 + y2) / 2})`}
+            transform={`rotate(${round((i / 8) * 360)} ${cx} ${cy})`}
           />
         );
       })}
