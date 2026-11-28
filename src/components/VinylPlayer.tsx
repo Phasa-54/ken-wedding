@@ -2,6 +2,7 @@
 
 import { motion, AnimatePresence } from 'framer-motion';
 import { VinylDisc } from './svg/VinylDisc';
+import { couple } from '@/data/weddingData';
 
 interface VinylPlayerProps {
   isPlaying: boolean;
@@ -28,7 +29,7 @@ export function VinylPlayer({ isPlaying, onToggle }: VinylPlayerProps) {
               : { duration: 0.5 }
           }
         >
-          <VinylDisc size={48} />
+          <VinylDisc size={48} monogram={couple.monogram} />
         </motion.div>
         {/* Play/pause overlay */}
         <AnimatePresence mode="wait">
@@ -40,8 +41,8 @@ export function VinylPlayer({ isPlaying, onToggle }: VinylPlayerProps) {
               exit={{ opacity: 0, scale: 0.5 }}
               className="absolute inset-0 flex items-center justify-center"
             >
-              <div className="w-4 h-4 bg-[#D4AF37]/90 rounded-full flex items-center justify-center">
-                <svg width="8" height="8" viewBox="0 0 8 8" fill="#1a1a1a">
+              <div className="w-4 h-4 bg-[#CCDECB] rounded-full flex items-center justify-center shadow">
+                <svg width="8" height="8" viewBox="0 0 8 8" fill="#896c4a">
                   <polygon points="2,1 7,4 2,7" />
                 </svg>
               </div>
@@ -52,7 +53,7 @@ export function VinylPlayer({ isPlaying, onToggle }: VinylPlayerProps) {
       {/* Micro-label */}
       <span
         className="text-[9px] tracking-widest uppercase"
-        style={{ color: '#6B7028', fontFamily: 'serif' }}
+        style={{ color: '#896c4a', fontFamily: 'serif' }}
       >
         {isPlaying ? 'Now Playing' : 'Tap to Play'}
       </span>

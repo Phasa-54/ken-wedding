@@ -3,12 +3,12 @@
 // ============================================================
 
 export const couple = {
-  groomName: "Ken",
-  brideName: "Uus",
+  groomName: "Ken Fani",
+  brideName: "Firdaus",
   groomInitial: "K",
-  brideInitial: "U",
-  monogram: "K & U",
-  weddingDate: new Date("2026-12-21T09:00:00"),        // 09.07.28
+  brideInitial: "F",
+  monogram: "K & F",
+  weddingDate: new Date("2026-12-21T09:00:00"),
   weddingDateFormatted: "21 · 12 · 26",
   venue: "Keraton Ngayogyakarta Hadiningrat",
   location: "Yogyakarta, Indonesia",
@@ -31,12 +31,16 @@ export const schedule = [
 export const dressCode = {
   label: "Black Tie Optional",
   palette: [
-    { name: "Ivory", hex: "#F3EFEA" },
-    { name: "Dusty Rose", hex: "#C9A49A" },
-    { name: "Sage", hex: "#8A9A6A" },
-    { name: "Navy", hex: "#1E2D4E" },
-    { name: "Champagne", hex: "#D4AF37" },
+    { name: "Dusty Pink", hex: "#C9A49A" },
+    { name: "Sage Green", hex: "#b1b7a2" },
+    { name: "Almond", hex: "#EFDECD" },
   ],
+};
+
+export const storyVideo = {
+  src: "https://youtu.be/s3ibKhkoyMU", // Contoh: "/videos/our-story.mp4"
+  poster: "/images/download.jpg", // Opsional: "/images/video-cover.jpg"
+  caption: "Our Story Film",
 };
 
 export const storyMilestones = [
@@ -45,7 +49,7 @@ export const storyMilestones = [
     year: "2019",
     caption: "First met at a vineyard in Tuscany",
     image:
-      "/images/pic1.png",
+      "/images/pic3.png",
     tilt: -3,
   },
   {
@@ -61,7 +65,7 @@ export const storyMilestones = [
     year: "2022",
     caption: 'Said "yes" under the stars in Positano',
     image:
-      "https://images.unsplash.com/photo-1519741497674-611481863552?w=400&h=500&fit=crop&auto=format",
+      "/images/pic4.png",
     tilt: -2,
   },
   {
@@ -69,13 +73,18 @@ export const storyMilestones = [
     year: "2028",
     caption: "And now — forever begins at Lake Como",
     image:
-      "https://images.unsplash.com/photo-1511285560929-80b456fea0bc?w=400&h=500&fit=crop&auto=format",
+      "/images/pic1.png",
     tilt: 3,
   },
 ];
 
 export const rsvpDeadline = "30 June 2028";
-export const rsvpContact = "wedding@kenandlarissa.com";
+export const rsvpContact = "wedding@kenfaniandfirdaus.com";
+
+export const bankAccounts = [
+  "BCA · 1234 5678 90 a.n. Ken Fani",
+  "Mandiri · 0987 6543 21 a.n. Firdaus",
+];
 
 // TypeScript interfaces for RSVP — ready to swap localStorage for Supabase
 export interface RsvpEntry {

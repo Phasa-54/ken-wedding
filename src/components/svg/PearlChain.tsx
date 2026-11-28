@@ -4,8 +4,8 @@ const round = (n: number) => Math.round(n * 100) / 100;
 export function PearlChain({
   width = 280,
   pearlCount = 18,
-  pearlColor = "#F3EFEA",
-  stringColor = "#C9A49A",
+  pearlColor = "#FAF8F5",
+  stringColor = "#C67F85",
   className = "",
 }: {
   width?: number;

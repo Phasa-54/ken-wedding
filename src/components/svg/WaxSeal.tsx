@@ -2,15 +2,15 @@ const round = (n: number) => Math.round(n * 100) / 100;
 
 // WaxSeal SVG — embossed monogram stamp
 export function WaxSeal({
-  monogram = "K & L",
+  monogram = "K & F",
   size = 120,
-  color = "#5E1924",
-  goldColor = "#D4AF37",
+  color = "#C67F85",
+  accentColor = "#FAF8F5",
 }: {
   monogram?: string;
   size?: number;
   color?: string;
-  goldColor?: string;
+  accentColor?: string;
 }) {
   return (
     <svg
@@ -36,7 +36,7 @@ export function WaxSeal({
             y1={y1}
             x2={x2}
             y2={y2}
-            stroke={goldColor}
+            stroke={accentColor}
             strokeWidth="1.5"
           />
         );
@@ -48,9 +48,9 @@ export function WaxSeal({
         cy="60"
         r="50"
         fill="none"
-        stroke={goldColor}
+        stroke={accentColor}
         strokeWidth="1.5"
-        opacity="0.6"
+        opacity="0.65"
       />
       {/* Inner ring */}
       <circle
@@ -58,16 +58,16 @@ export function WaxSeal({
         cy="60"
         r="42"
         fill="none"
-        stroke={goldColor}
+        stroke={accentColor}
         strokeWidth="0.8"
-        opacity="0.4"
+        opacity="0.45"
       />
       {/* Monogram text */}
       <text
         x="60"
         y="66"
         textAnchor="middle"
-        fill={goldColor}
+        fill={accentColor}
         fontSize="14"
         fontFamily="Georgia, serif"
         fontStyle="italic"
@@ -85,8 +85,8 @@ export function WaxSeal({
             cx={round(60 + Math.cos(rad) * 44)}
             cy={round(60 + Math.sin(rad) * 44)}
             r="1.5"
-            fill={goldColor}
-            opacity="0.7"
+            fill={accentColor}
+            opacity="0.75"
           />
         );
       })}

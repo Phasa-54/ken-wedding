@@ -56,7 +56,7 @@ function WeddingApp() {
       className={`min-h-screen flex items-start justify-center ${
         !envelopeOpened ? 'h-screen overflow-hidden' : ''
       }`}
-      style={{ background: '#E8E0D0' }}
+      style={{ background: '#CCDECB' }}
     >
       {/* Muted backdrop decoration for desktop */}
       <div
@@ -70,7 +70,7 @@ function WeddingApp() {
       {/* The invitation — max 480px like a phone/stationery frame */}
       <div
         className="relative w-full max-w-[480px] min-h-screen overflow-hidden"
-        style={{ background: '#FAF7F2', boxShadow: '0 0 80px rgba(0,0,0,0.25)' }}
+        style={{ background: '#FAF8F5', boxShadow: '0 0 80px rgba(137, 108, 74, 0.25)' }}
       >
         {/* Envelope cover — fixed overlay until opened */}
         <AnimatePresence>
@@ -134,11 +134,11 @@ export default function Page() {
       fallback={
         <div
           className="min-h-screen flex items-center justify-center"
-          style={{ background: '#E8E0D0' }}
+          style={{ background: '#CCDECB' }}
         >
           <div
             className="w-4 h-4 rounded-full animate-pulse"
-            style={{ background: '#D4AF37' }}
+            style={{ background: '#C67F85' }}
           />
         </div>
       }

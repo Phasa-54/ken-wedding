@@ -2,12 +2,12 @@ import type { Metadata } from 'next';
 import './globals.css';
 
 export const metadata: Metadata = {
-  title: 'Ken & Uus — Wedding Invitation',
+  title: 'Ken Fani & Firdaus — Wedding Invitation',
   description:
-    'You are warmly invited to celebrate the marriage of Ken and Uus at Keraton Ngayogyakarta Hadiningrat, Yogyakarta on 21 · 09 · 26.',
+    'You are warmly invited to celebrate the marriage of Ken Fani and Firdaus at Keraton Ngayogyakarta Hadiningrat, Yogyakarta on 21 · 12 · 26.',
   openGraph: {
-    title: 'Ken & Uus — Wedding Invitation',
-    description: 'Keraton Ngayogyakarta Hadiningrat, Yogyakarta · 21 · 09 · 26',
+    title: 'Ken Fani & Firdaus — Wedding Invitation',
+    description: 'Keraton Ngayogyakarta Hadiningrat, Yogyakarta · 21 · 12 · 26',
     type: 'website',
   },
 };
@@ -30,7 +30,7 @@ export default function RootLayout({
           rel="stylesheet"
         />
       </head>
-      <body className="antialiased bg-[#E8E0D0]">{children}</body>
+      <body className="antialiased bg-[#CCDECB]">{children}</body>
     </html>
   );
 }

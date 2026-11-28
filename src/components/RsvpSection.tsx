@@ -3,18 +3,19 @@
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { PearlChain } from './svg/PearlChain';
-import { couple, rsvpDeadline, type RsvpEntry } from '@/data/weddingData';
+import { couple, rsvpDeadline, bankAccounts, type RsvpEntry } from '@/data/weddingData';
 
 interface RsvpSectionProps {
   guestName: string;
-  onBack: () => void;
+  onBack?: () => void;
+  inline?: boolean;
 }
 
 function generateId() {
   return Math.random().toString(36).slice(2) + Date.now().toString(36);
 }
 
-export function RsvpSection({ guestName, onBack }: RsvpSectionProps) {
+export function RsvpSection({ guestName, onBack, inline = false }: RsvpSectionProps) {
   const [name, setName] = useState(guestName !== 'Honored Guest' ? guestName : '');
   const [attending, setAttending] = useState<boolean | null>(null);
   const [guestCount, setGuestCount] = useState(1);
@@ -54,34 +55,35 @@ export function RsvpSection({ guestName, onBack }: RsvpSectionProps) {
 
   return (
     <motion.div
-      initial={{ opacity: 0, y: 40 }}
-      animate={{ opacity: 1, y: 0 }}
-      exit={{ opacity: 0, y: 40 }}
+      initial={{ opacity: 0, y: 30 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true }}
       transition={{ duration: 0.5 }}
-      className="min-h-screen flex flex-col"
-      style={{ background: '#FAF7F2' }}
+      className={`${inline ? 'py-12' : 'min-h-screen'} flex flex-col`}
+      style={{ background: '#FAF8F5' }}
     >
-      {/* Back button */}
-      <div className="p-6">
-        <button
-          onClick={onBack}
-          className="text-[11px] tracking-[0.25em] uppercase flex items-center gap-2 opacity-60 hover:opacity-100 transition-opacity"
-          style={{ color: '#2C2A29', fontFamily: 'serif' }}
-        >
-          ← Go Back
-        </button>
-      </div>
+      {/* Back button (only in overlay mode) */}
+      {!inline && onBack && (
+        <div className="p-6">
+          <button
+            onClick={onBack}
+            className="text-[11px] tracking-[0.25em] uppercase flex items-center gap-2 opacity-70 hover:opacity-100 transition-opacity cursor-pointer"
+            style={{ color: '#896c4a', fontFamily: 'serif' }}
+          >
+            ← Go Back
+          </button>
+        </div>
+      )}
 
-      <div className="flex-1 px-6 pb-12 max-w-sm mx-auto w-full">
-        {/* Header — olive envelope decoration */}
+      <div className={`flex-1 px-6 ${inline ? '' : 'pb-12'} max-w-sm mx-auto w-full`}>
+        {/* Header — earth envelope decoration */}
         <div className="flex flex-col items-center mb-8">
-          {/* Mini envelope icon */}
           <div
             className="w-16 h-11 relative mb-4"
             style={{
-              background: '#6B7028',
+              background: '#896c4a',
               borderRadius: 2,
-              boxShadow: '0 4px 12px rgba(107,112,40,0.3)',
+              boxShadow: '0 4px 12px rgba(137, 108, 74, 0.25)',
             }}
           >
             <div
@@ -90,22 +92,21 @@ export function RsvpSection({ guestName, onBack }: RsvpSectionProps) {
                 height: 0,
                 borderLeft: '32px solid transparent',
                 borderRight: '32px solid transparent',
-                borderTop: '22px solid #5a5f20',
+                borderTop: '22px solid #554B39',
               }}
             />
-            {/* Pearl chain on envelope */}
             <div className="absolute -bottom-2 left-1/2 -translate-x-1/2">
               <PearlChain width={60} pearlCount={6} />
             </div>
           </div>
 
-          <p className="text-[9px] tracking-[0.4em] uppercase mt-4" style={{ color: '#6B7028', fontFamily: 'serif' }}>
+          <p className="text-[9px] tracking-[0.4em] uppercase mt-4" style={{ color: '#896c4a', fontFamily: 'serif' }}>
             Kindly
           </p>
-          <h2 className="text-3xl italic" style={{ color: '#5E1924', fontFamily: 'Georgia, serif' }}>
+          <h2 className="text-3xl italic" style={{ color: '#C67F85', fontFamily: 'Georgia, serif' }}>
             RSVP
           </h2>
-          <p className="text-[10px] tracking-widest mt-1" style={{ color: '#2C2A29', fontFamily: 'serif', opacity: 0.6 }}>
+          <p className="text-[10px] tracking-widest mt-1" style={{ color: '#896c4a', fontFamily: 'serif', opacity: 0.7 }}>
             By {rsvpDeadline}
           </p>
         </div>
@@ -126,7 +127,7 @@ export function RsvpSection({ guestName, onBack }: RsvpSectionProps) {
               <div>
                 <label
                   className="block text-[10px] tracking-widest uppercase mb-2"
-                  style={{ color: '#6B7028', fontFamily: 'serif' }}
+                  style={{ color: '#896c4a', fontFamily: 'serif' }}
                 >
                   Your Name
                 </label>
@@ -136,10 +137,10 @@ export function RsvpSection({ guestName, onBack }: RsvpSectionProps) {
                   onChange={(e) => setName(e.target.value)}
                   required
                   placeholder="Enter your full name"
-                  className="w-full border-b bg-transparent outline-none text-sm py-2 placeholder:opacity-30"
+                  className="w-full border-b bg-transparent outline-none text-sm py-2 placeholder:opacity-40"
                   style={{
-                    borderColor: '#6B7028',
-                    color: '#2C2A29',
+                    borderColor: '#C67F85',
+                    color: '#896c4a',
                     fontFamily: 'Georgia, serif',
                   }}
                 />
@@ -149,7 +150,7 @@ export function RsvpSection({ guestName, onBack }: RsvpSectionProps) {
               <div>
                 <label
                   className="block text-[10px] tracking-widest uppercase mb-3"
-                  style={{ color: '#6B7028', fontFamily: 'serif' }}
+                  style={{ color: '#896c4a', fontFamily: 'serif' }}
                 >
                   Will you attend?
                 </label>
@@ -162,12 +163,12 @@ export function RsvpSection({ guestName, onBack }: RsvpSectionProps) {
                       key={String(value)}
                       type="button"
                       onClick={() => setAttending(value)}
-                      className="flex-1 py-3 text-[10px] tracking-wider uppercase transition-all"
+                      className="flex-1 py-3 text-[10px] tracking-wider uppercase transition-all cursor-pointer"
                       style={{
                         fontFamily: 'serif',
-                        border: `1px solid ${attending === value ? '#5E1924' : '#D4C9B0'}`,
-                        background: attending === value ? '#5E1924' : 'transparent',
-                        color: attending === value ? '#FAF7F2' : '#2C2A29',
+                        border: `1px solid ${attending === value ? '#C67F85' : '#CCDECB'}`,
+                        background: attending === value ? '#C67F85' : '#CCDECB',
+                        color: attending === value ? '#FAF8F5' : '#896c4a',
                       }}
                     >
                       {label}
@@ -185,7 +186,7 @@ export function RsvpSection({ guestName, onBack }: RsvpSectionProps) {
                 >
                   <label
                     className="block text-[10px] tracking-widest uppercase mb-3"
-                    style={{ color: '#6B7028', fontFamily: 'serif' }}
+                    style={{ color: '#896c4a', fontFamily: 'serif' }}
                   >
                     Number of Guests
                   </label>
@@ -193,22 +194,22 @@ export function RsvpSection({ guestName, onBack }: RsvpSectionProps) {
                     <button
                       type="button"
                       onClick={() => setGuestCount(Math.max(1, guestCount - 1))}
-                      className="w-10 h-10 flex items-center justify-center text-xl"
-                      style={{ border: '1px solid #D4C9B0', color: '#5E1924' }}
+                      className="w-10 h-10 flex items-center justify-center text-xl cursor-pointer"
+                      style={{ border: '1px solid #C67F85', color: '#896c4a', background: '#CCDECB' }}
                     >
                       −
                     </button>
                     <span
                       className="text-2xl tabular-nums"
-                      style={{ color: '#2C2A29', fontFamily: 'Georgia, serif', minWidth: 32, textAlign: 'center' }}
+                      style={{ color: '#896c4a', fontFamily: 'Georgia, serif', minWidth: 32, textAlign: 'center' }}
                     >
                       {guestCount}
                     </span>
                     <button
                       type="button"
                       onClick={() => setGuestCount(Math.min(8, guestCount + 1))}
-                      className="w-10 h-10 flex items-center justify-center text-xl"
-                      style={{ border: '1px solid #D4C9B0', color: '#5E1924' }}
+                      className="w-10 h-10 flex items-center justify-center text-xl cursor-pointer"
+                      style={{ border: '1px solid #C67F85', color: '#896c4a', background: '#CCDECB' }}
                     >
                       +
                     </button>
@@ -220,7 +221,7 @@ export function RsvpSection({ guestName, onBack }: RsvpSectionProps) {
               <div>
                 <label
                   className="block text-[10px] tracking-widest uppercase mb-2"
-                  style={{ color: '#6B7028', fontFamily: 'serif' }}
+                  style={{ color: '#896c4a', fontFamily: 'serif' }}
                 >
                   Wishes for the Couple
                 </label>
@@ -229,10 +230,10 @@ export function RsvpSection({ guestName, onBack }: RsvpSectionProps) {
                   onChange={(e) => setWishes(e.target.value)}
                   rows={4}
                   placeholder="Share your warmest wishes..."
-                  className="w-full border bg-transparent outline-none text-sm p-3 resize-none placeholder:opacity-30"
+                  className="w-full border bg-transparent outline-none text-sm p-3 resize-none placeholder:opacity-40"
                   style={{
-                    borderColor: '#D4C9B0',
-                    color: '#2C2A29',
+                    borderColor: '#C67F85',
+                    color: '#896c4a',
                     fontFamily: 'Georgia, serif',
                   }}
                 />
@@ -240,16 +241,35 @@ export function RsvpSection({ guestName, onBack }: RsvpSectionProps) {
 
               <button
                 type="submit"
-                className="py-4 text-[11px] tracking-[0.3em] uppercase transition-all hover:opacity-80"
+                className="py-4 text-[11px] tracking-[0.3em] uppercase transition-all hover:opacity-90 cursor-pointer"
                 style={{
-                  background: '#5E1924',
-                  color: '#FAF7F2',
+                  background: '#C67F85',
+                  color: '#FAF8F5',
                   fontFamily: 'serif',
                   letterSpacing: '0.3em',
                 }}
               >
                 Send My RSVP ✦
               </button>
+
+              {/* 2 lines of bank account numbers below Send RSVP button */}
+              <div
+                className="mt-2 py-3 px-4 text-center rounded-[2px]"
+                style={{
+                  background: 'rgba(204, 222, 203, 0.4)',
+                  border: '1px solid rgba(137, 108, 74, 0.2)',
+                }}
+              >
+                {bankAccounts.map((line, idx) => (
+                  <p
+                    key={idx}
+                    className="text-xs leading-relaxed"
+                    style={{ color: '#896c4a', fontFamily: 'Georgia, serif' }}
+                  >
+                    {line}
+                  </p>
+                ))}
+              </div>
             </motion.form>
           ) : (
             <motion.div
@@ -261,17 +281,17 @@ export function RsvpSection({ guestName, onBack }: RsvpSectionProps) {
               <div className="text-5xl">💌</div>
               <h3
                 className="text-2xl italic text-center"
-                style={{ color: '#5E1924', fontFamily: 'Georgia, serif' }}
+                style={{ color: '#C67F85', fontFamily: 'Georgia, serif' }}
               >
                 Thank you, {name}!
               </h3>
               <p
-                className="text-sm text-center opacity-70"
-                style={{ color: '#2C2A29', fontFamily: 'Georgia, serif' }}
+                className="text-sm text-center opacity-80"
+                style={{ color: '#896c4a', fontFamily: 'Georgia, serif' }}
               >
                 {attending
                   ? `We can't wait to celebrate with you at ${couple.location}!`
-                  : 'We\'ll miss you, but carry you in our hearts.'}
+                  : "We'll miss you, but carry you in our hearts."}
               </p>
             </motion.div>
           )}
@@ -284,8 +304,8 @@ export function RsvpSection({ guestName, onBack }: RsvpSectionProps) {
 
             <button
               onClick={() => setShowGuestbook(!showGuestbook)}
-              className="w-full text-center text-[10px] tracking-widest uppercase py-3 transition-opacity hover:opacity-70"
-              style={{ color: '#6B7028', fontFamily: 'serif' }}
+              className="w-full text-center text-[10px] tracking-widest uppercase py-3 transition-opacity hover:opacity-70 cursor-pointer"
+              style={{ color: '#896c4a', fontFamily: 'serif' }}
             >
               {showGuestbook ? '▲ Hide' : '▼ Show'} Guestbook Wishes ({entries.length})
             </button>
@@ -306,28 +326,28 @@ export function RsvpSection({ guestName, onBack }: RsvpSectionProps) {
                       transition={{ delay: i * 0.08 }}
                       className="p-4 relative"
                       style={{
-                        background: i % 2 === 0 ? 'rgba(107,112,40,0.07)' : 'rgba(94,25,36,0.05)',
-                        borderLeft: `2px solid ${i % 2 === 0 ? '#6B7028' : '#5E1924'}`,
+                        background: i % 2 === 0 ? 'rgba(204, 222, 203, 0.45)' : 'rgba(198, 127, 133, 0.14)',
+                        borderLeft: `2px solid ${i % 2 === 0 ? '#896c4a' : '#C67F85'}`,
                       }}
                     >
                       <div className="flex justify-between items-start mb-2">
                         <span
                           className="text-xs font-semibold italic"
-                          style={{ color: '#5E1924', fontFamily: 'Georgia, serif' }}
+                          style={{ color: '#896c4a', fontFamily: 'Georgia, serif' }}
                         >
                           {entry.guestName}
                         </span>
                         <span
-                          className="text-[9px] opacity-50"
-                          style={{ color: '#2C2A29', fontFamily: 'serif' }}
+                          className="text-[9px] opacity-65"
+                          style={{ color: '#896c4a', fontFamily: 'serif' }}
                         >
                           {entry.attending ? `✓ ${entry.guestCount}` : '✗'}
                         </span>
                       </div>
                       {entry.wishes && (
                         <p
-                          className="text-xs italic opacity-80 leading-relaxed"
-                          style={{ color: '#2C2A29', fontFamily: 'Georgia, serif' }}
+                          className="text-xs italic opacity-85 leading-relaxed"
+                          style={{ color: '#896c4a', fontFamily: 'Georgia, serif' }}
                         >
                           &ldquo;{entry.wishes}&rdquo;
                         </p>

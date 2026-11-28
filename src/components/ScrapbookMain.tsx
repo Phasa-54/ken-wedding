@@ -8,10 +8,13 @@ import { ScallopedCardOutline } from './svg/ScallopedCard';
 import { PearlChain } from './svg/PearlChain';
 import { WaxSeal } from './svg/WaxSeal';
 import { Dahlia, CallaLily, HangingAmaranthus, FloralSprig } from './svg/BotanicalCollage';
+import { CountdownOverlay } from './CountdownOverlay';
+import { RsvpSection } from './RsvpSection';
 import {
   couple,
   schedule,
   dressCode,
+  storyVideo,
   storyMilestones,
 } from '@/data/weddingData';
 
@@ -22,7 +25,6 @@ interface ScrapbookMainProps {
   onNavigate: (section: SectionView) => void;
 }
 
-// Individual polaroid card
 function PolaroidCard({
   image,
   caption,
@@ -44,9 +46,10 @@ function PolaroidCard({
       viewport={{ once: true, margin: '-40px' }}
       className="relative"
       style={{
-        background: '#FAF7F2',
+        background: '#FAF8F5',
         padding: '10px 10px 32px',
-        boxShadow: '2px 4px 20px rgba(0,0,0,0.18), 0 1px 3px rgba(0,0,0,0.1)',
+        border: '1px solid rgba(137, 108, 74, 0.15)',
+        boxShadow: '2px 4px 20px rgba(137, 108, 74, 0.18), 0 1px 3px rgba(137, 108, 74, 0.1)',
         transform: `rotate(${tilt}deg)`,
       }}
     >
@@ -58,25 +61,23 @@ function PolaroidCard({
           className="object-cover"
           sizes="(max-width: 480px) 160px, 180px"
         />
-        {/* Film grain overlay on photo */}
         <div
-          className="absolute inset-0 opacity-20"
+          className="absolute inset-0 opacity-15"
           style={{
             backgroundImage: `url("data:image/svg+xml,%3Csvg viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.4'/%3E%3C/svg%3E")`,
           }}
         />
       </div>
-      {/* Caption area */}
       <div className="mt-2 text-center">
         <p
           className="text-[8px] tracking-widest uppercase mb-1"
-          style={{ color: '#6B7028', fontFamily: 'serif' }}
+          style={{ color: '#C67F85', fontFamily: 'serif' }}
         >
           {year}
         </p>
         <p
           className="text-[11px] italic leading-tight"
-          style={{ color: '#2C2A29', fontFamily: 'Georgia, serif' }}
+          style={{ color: '#896c4a', fontFamily: 'Georgia, serif' }}
         >
           {caption}
         </p>
@@ -85,19 +86,22 @@ function PolaroidCard({
   );
 }
 
-// Navigation cutout button
 function CutoutNav({
   label,
   sublabel,
   color,
+  textColor,
   accentColor,
+  tapeColor,
   onClick,
   emoji,
 }: {
   label: string;
   sublabel: string;
   color: string;
+  textColor: string;
   accentColor: string;
+  tapeColor: string;
   onClick: () => void;
   emoji: string;
 }) {
@@ -106,41 +110,40 @@ function CutoutNav({
       onClick={onClick}
       whileHover={{ scale: 1.02, rotate: 0.5 }}
       whileTap={{ scale: 0.97 }}
-      className="w-full relative flex items-center justify-between p-5 overflow-hidden"
+      className="w-full relative flex items-center justify-between p-5 overflow-hidden cursor-pointer"
       style={{
         background: color,
-        boxShadow: '2px 4px 16px rgba(0,0,0,0.15)',
+        boxShadow: '2px 4px 16px rgba(137, 108, 74, 0.16)',
       }}
     >
       {/* Tape decoration */}
       <div
-        className="absolute -top-1 left-1/2 -translate-x-1/2 w-12 h-4 opacity-60"
-        style={{ background: '#D4AF37', transform: 'translateX(-50%) rotate(-1deg)' }}
+        className="absolute -top-1 left-1/2 -translate-x-1/2 w-12 h-4 opacity-75"
+        style={{ background: tapeColor, transform: 'translateX(-50%) rotate(-1deg)' }}
       />
 
       <div className="flex flex-col items-start gap-1">
         <span
           className="text-[9px] tracking-[0.3em] uppercase"
-          style={{ color: accentColor, fontFamily: 'serif', opacity: 0.7 }}
+          style={{ color: accentColor, fontFamily: 'serif', opacity: 0.85 }}
         >
           {sublabel}
         </span>
         <span
           className="text-lg italic"
-          style={{ color: '#FAF7F2', fontFamily: 'Georgia, serif' }}
+          style={{ color: textColor, fontFamily: 'Georgia, serif' }}
         >
           {label}
         </span>
       </div>
       <div className="flex items-center gap-3">
         <span className="text-2xl">{emoji}</span>
-        <ChevronRight size={16} color={accentColor} opacity={0.7} />
+        <ChevronRight size={16} color={accentColor} opacity={0.8} />
       </div>
 
-      {/* Bottom edge decoration */}
       <div
         className="absolute bottom-0 left-0 right-0 h-0.5"
-        style={{ background: `linear-gradient(90deg, transparent, ${accentColor}, transparent)`, opacity: 0.3 }}
+        style={{ background: `linear-gradient(90deg, transparent, ${accentColor}, transparent)`, opacity: 0.35 }}
       />
     </motion.button>
   );
@@ -156,11 +159,11 @@ export function ScrapbookMain({ guestName, onNavigate }: ScrapbookMainProps) {
     <div
       ref={containerRef}
       className="h-screen overflow-y-auto overflow-x-hidden"
-      style={{ background: '#FAF7F2' }}
+      style={{ background: '#FAF8F5' }}
     >
       {/* Paper grain background */}
       <div
-        className="fixed inset-0 pointer-events-none opacity-25"
+        className="fixed inset-0 pointer-events-none opacity-20"
         style={{
           backgroundImage: `url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.5'/%3E%3C/svg%3E")`,
           zIndex: 0,
@@ -168,7 +171,7 @@ export function ScrapbookMain({ guestName, onNavigate }: ScrapbookMainProps) {
       />
 
       {/* ══════════════════════════════════════
-          HERO — Scalloped Burgundy Card
+          HERO — Scalloped Dusty Pink Card
       ══════════════════════════════════════ */}
       <section className="relative flex flex-col items-center pt-10 pb-16 px-6 overflow-hidden">
         {/* Floating botanical cutouts */}
@@ -176,7 +179,7 @@ export function ScrapbookMain({ guestName, onNavigate }: ScrapbookMainProps) {
           className="absolute -left-4 top-10 pointer-events-none"
           style={{ y: floralY, rotate: floralRotate }}
         >
-          <CallaLily size={80} color="rgba(94,25,36,0.15)" stemColor="#6B7028" />
+          <CallaLily size={80} color="#CCDECB" stemColor="#896c4a" />
         </motion.div>
         <motion.div
           className="absolute -right-2 top-20 pointer-events-none"
@@ -184,7 +187,7 @@ export function ScrapbookMain({ guestName, onNavigate }: ScrapbookMainProps) {
           animate={{ rotate: [0, 5, 0] }}
           transition={{ duration: 6, repeat: Infinity, ease: 'easeInOut' }}
         >
-          <HangingAmaranthus height={100} color="rgba(107,112,40,0.4)" />
+          <HangingAmaranthus height={100} color="#896c4a" />
         </motion.div>
 
         {/* The main scalloped card */}
@@ -199,27 +202,27 @@ export function ScrapbookMain({ guestName, onNavigate }: ScrapbookMainProps) {
           <div
             className="relative w-full"
             style={{
-              background: 'linear-gradient(145deg, #6a1c27 0%, #5E1924 60%, #4a1218 100%)',
+              background: 'linear-gradient(145deg, #CF8B91 0%, #C67F85 60%, #B87076 100%)',
               padding: '40px 32px',
               minHeight: 380,
-              boxShadow: '0 20px 60px rgba(94,25,36,0.4), 0 4px 16px rgba(0,0,0,0.2)',
+              boxShadow: '0 20px 55px rgba(137, 108, 74, 0.28), 0 4px 16px rgba(198, 127, 133, 0.25)',
             }}
           >
-            {/* Scalloped gold border */}
-            <ScallopedCardOutline color="#D4AF37" />
+            {/* Scalloped soft-white border */}
+            <ScallopedCardOutline color="#FAF8F5" />
 
             {/* Inner content */}
             <div className="relative z-10 flex flex-col items-center gap-5">
               {/* Top flourish */}
               <div className="flex items-center gap-3 w-full">
-                <div className="h-px flex-1" style={{ background: 'rgba(212,175,55,0.3)' }} />
-                <span style={{ color: '#D4AF37', fontSize: 12 }}>✦</span>
-                <div className="h-px flex-1" style={{ background: 'rgba(212,175,55,0.3)' }} />
+                <div className="h-px flex-1" style={{ background: 'rgba(250, 248, 245, 0.45)' }} />
+                <span style={{ color: '#CCDECB', fontSize: 12 }}>✦</span>
+                <div className="h-px flex-1" style={{ background: 'rgba(250, 248, 245, 0.45)' }} />
               </div>
 
               <p
                 className="text-[9px] tracking-[0.4em] uppercase text-center"
-                style={{ color: '#D4AF37', fontFamily: 'serif' }}
+                style={{ color: '#FAF8F5', fontFamily: 'serif' }}
               >
                 Together with their families
               </p>
@@ -228,19 +231,19 @@ export function ScrapbookMain({ guestName, onNavigate }: ScrapbookMainProps) {
               <div className="text-center">
                 <h1
                   className="text-4xl italic leading-tight"
-                  style={{ color: '#FAF7F2', fontFamily: 'Georgia, serif' }}
+                  style={{ color: '#FAF8F5', fontFamily: 'Georgia, serif' }}
                 >
                   {couple.groomName}
                 </h1>
                 <p
                   className="text-sm my-2"
-                  style={{ color: '#D4AF37', fontFamily: 'serif' }}
+                  style={{ color: '#CCDECB', fontFamily: 'serif' }}
                 >
                   &amp;
                 </p>
                 <h1
                   className="text-4xl italic leading-tight"
-                  style={{ color: '#FAF7F2', fontFamily: 'Georgia, serif' }}
+                  style={{ color: '#FAF8F5', fontFamily: 'Georgia, serif' }}
                 >
                   {couple.brideName}
                 </h1>
@@ -248,21 +251,21 @@ export function ScrapbookMain({ guestName, onNavigate }: ScrapbookMainProps) {
 
               {/* Divider */}
               <div className="flex items-center gap-3 w-full">
-                <div className="h-px flex-1" style={{ background: 'rgba(212,175,55,0.3)' }} />
-                <span style={{ color: '#D4AF37', fontSize: 10 }}>✿</span>
-                <div className="h-px flex-1" style={{ background: 'rgba(212,175,55,0.3)' }} />
+                <div className="h-px flex-1" style={{ background: 'rgba(250, 248, 245, 0.45)' }} />
+                <span style={{ color: '#CCDECB', fontSize: 10 }}>✿</span>
+                <div className="h-px flex-1" style={{ background: 'rgba(250, 248, 245, 0.45)' }} />
               </div>
 
               <div className="text-center">
                 <p
                   className="text-xs tracking-[0.25em] mb-1"
-                  style={{ color: '#D4AF37', fontFamily: 'serif' }}
+                  style={{ color: '#FAF8F5', fontFamily: 'serif' }}
                 >
                   {couple.weddingDateFormatted}
                 </p>
                 <p
                   className="text-[10px] tracking-widest uppercase"
-                  style={{ color: 'rgba(243,239,234,0.6)', fontFamily: 'serif' }}
+                  style={{ color: 'rgba(250, 248, 245, 0.85)', fontFamily: 'serif' }}
                 >
                   {couple.location}
                 </p>
@@ -270,7 +273,7 @@ export function ScrapbookMain({ guestName, onNavigate }: ScrapbookMainProps) {
 
               {/* Wax seal at bottom */}
               <div className="mt-2">
-                <WaxSeal size={72} />
+                <WaxSeal monogram={couple.monogram} size={72} color="#896c4a" accentColor="#FAF8F5" />
               </div>
             </div>
           </div>
@@ -281,14 +284,14 @@ export function ScrapbookMain({ guestName, onNavigate }: ScrapbookMainProps) {
             animate={{ rotate: [3, 8, 3] }}
             transition={{ duration: 5, repeat: Infinity, ease: 'easeInOut' }}
           >
-            <Dahlia size={64} color="#6B7028" />
+            <Dahlia size={64} color="#CCDECB" />
           </motion.div>
           <motion.div
             className="absolute -left-4 -bottom-4 pointer-events-none"
             animate={{ rotate: [-5, 0, -5] }}
             transition={{ duration: 7, repeat: Infinity, ease: 'easeInOut' }}
           >
-            <FloralSprig size={56} color="#5E1924" />
+            <FloralSprig size={56} color="#896c4a" />
           </motion.div>
         </motion.div>
 
@@ -299,7 +302,7 @@ export function ScrapbookMain({ guestName, onNavigate }: ScrapbookMainProps) {
             animate={{ opacity: 1 }}
             transition={{ delay: 0.6 }}
             className="mt-8 text-center text-sm italic"
-            style={{ color: 'rgba(44,42,41,0.5)', fontFamily: 'Georgia, serif' }}
+            style={{ color: '#896c4a', fontFamily: 'Georgia, serif' }}
           >
             Dearest {guestName}, you are warmly invited ✉
           </motion.p>
@@ -307,53 +310,48 @@ export function ScrapbookMain({ guestName, onNavigate }: ScrapbookMainProps) {
       </section>
 
       {/* ══════════════════════════════════════
+          COUNTDOWN SECTION (inline, no click needed)
+      ══════════════════════════════════════ */}
+      <section className="relative z-10">
+        <CountdownOverlay inline />
+      </section>
+
+      {/* ══════════════════════════════════════
           NAVIGATION CUTOUTS
       ══════════════════════════════════════ */}
-      <section className="px-6 pb-8 flex flex-col gap-4 relative z-10">
+      <section className="px-6 pt-10 pb-8 flex flex-col gap-4 relative z-10">
         <motion.p
           initial={{ opacity: 0 }}
           whileInView={{ opacity: 1 }}
           viewport={{ once: true }}
           className="text-center text-[9px] tracking-[0.4em] uppercase mb-2"
-          style={{ color: '#6B7028', fontFamily: 'serif' }}
+          style={{ color: '#896c4a', fontFamily: 'serif' }}
         >
           Explore Our Stationery
         </motion.p>
 
         {[
           {
-            label: 'Countdown',
-            sublabel: 'Days Until',
-            color: '#6B7028',
-            accentColor: '#D4AF37',
-            emoji: '⏳',
-            section: 'countdown' as SectionView,
-          },
-          {
             label: 'The Details',
             sublabel: 'Ceremony & Reception',
-            color: '#5E1924',
-            accentColor: '#F3EFEA',
+            color: '#C67F85',
+            textColor: '#FAF8F5',
+            accentColor: '#FAF8F5',
+            tapeColor: '#CCDECB',
             emoji: '🗺️',
             section: 'details' as SectionView,
           },
           {
             label: 'Our Story',
             sublabel: 'A Love Through the Years',
-            color: '#2C2A29',
-            accentColor: '#D4AF37',
+            color: '#896c4a',
+            textColor: '#FAF8F5',
+            accentColor: '#CCDECB',
+            tapeColor: '#C67F85',
             emoji: '📸',
             section: 'story' as SectionView,
           },
-          {
-            label: 'RSVP',
-            sublabel: 'Kindly Reply',
-            color: '#3a2a1a',
-            accentColor: '#D4AF37',
-            emoji: '💌',
-            section: 'rsvp' as SectionView,
-          },
-        ].map(({ label, sublabel, color, accentColor, emoji, section }, i) => (
+        ].map(({ label, sublabel, color, textColor, accentColor, tapeColor, emoji, section }, i) => (
           <motion.div
             key={section}
             initial={{ opacity: 0, x: -30 }}
@@ -365,7 +363,9 @@ export function ScrapbookMain({ guestName, onNavigate }: ScrapbookMainProps) {
               label={label}
               sublabel={sublabel}
               color={color}
+              textColor={textColor}
               accentColor={accentColor}
+              tapeColor={tapeColor}
               emoji={emoji}
               onClick={() => onNavigate(section)}
             />
@@ -387,7 +387,7 @@ export function ScrapbookMain({ guestName, onNavigate }: ScrapbookMainProps) {
         >
           <p
             className="text-center text-[9px] tracking-[0.4em] uppercase"
-            style={{ color: '#6B7028', fontFamily: 'serif' }}
+            style={{ color: '#896c4a', fontFamily: 'serif' }}
           >
             Save the Date
           </p>
@@ -396,23 +396,23 @@ export function ScrapbookMain({ guestName, onNavigate }: ScrapbookMainProps) {
           <div
             className="p-5 relative"
             style={{
-              background: '#F3EFEA',
-              border: '1px solid rgba(212,175,55,0.3)',
-              boxShadow: '2px 2px 12px rgba(0,0,0,0.08)',
+              background: '#CCDECB',
+              border: '1px solid rgba(137, 108, 74, 0.25)',
+              boxShadow: '2px 2px 12px rgba(137, 108, 74, 0.1)',
             }}
           >
             <div className="flex items-start gap-3">
-              <MapPin size={16} color="#5E1924" className="mt-1 shrink-0" />
+              <MapPin size={16} color="#C67F85" className="mt-1 shrink-0" />
               <div>
                 <p
                   className="text-xs font-semibold mb-1"
-                  style={{ color: '#5E1924', fontFamily: 'Georgia, serif' }}
+                  style={{ color: '#896c4a', fontFamily: 'Georgia, serif' }}
                 >
                   {couple.venue}
                 </p>
                 <p
-                  className="text-[11px] opacity-70 leading-relaxed"
-                  style={{ color: '#2C2A29', fontFamily: 'serif' }}
+                  className="text-[11px] opacity-85 leading-relaxed"
+                  style={{ color: '#896c4a', fontFamily: 'serif' }}
                 >
                   {couple.venueAddress}
                 </p>
@@ -432,16 +432,16 @@ export function ScrapbookMain({ guestName, onNavigate }: ScrapbookMainProps) {
                 className="flex items-center gap-4"
               >
                 <div className="flex items-center gap-2 w-16 shrink-0">
-                  <Clock size={10} color="#6B7028" />
+                  <Clock size={10} color="#C67F85" />
                   <span
                     className="text-[10px] tabular-nums"
-                    style={{ color: '#6B7028', fontFamily: 'serif' }}
+                    style={{ color: '#896c4a', fontFamily: 'serif' }}
                   >
                     {item.time}
                   </span>
                 </div>
-                <div className="w-1.5 h-1.5 rounded-full shrink-0" style={{ background: '#D4AF37' }} />
-                <span className="text-xs" style={{ color: '#2C2A29', fontFamily: 'Georgia, serif' }}>
+                <div className="w-1.5 h-1.5 rounded-full shrink-0" style={{ background: '#C67F85' }} />
+                <span className="text-xs" style={{ color: '#896c4a', fontFamily: 'Georgia, serif' }}>
                   {item.label}
                 </span>
               </motion.div>
@@ -458,7 +458,7 @@ export function ScrapbookMain({ guestName, onNavigate }: ScrapbookMainProps) {
 
         <p
           className="text-center text-[9px] tracking-[0.4em] uppercase mb-8"
-          style={{ color: '#6B7028', fontFamily: 'serif' }}
+          style={{ color: '#896c4a', fontFamily: 'serif' }}
         >
           A Few Favourite Moments
         </p>
@@ -479,8 +479,8 @@ export function ScrapbookMain({ guestName, onNavigate }: ScrapbookMainProps) {
         <div className="mt-6 text-center">
           <button
             onClick={() => onNavigate('story')}
-            className="text-[10px] tracking-widest uppercase hover:opacity-70 transition-opacity"
-            style={{ color: '#5E1924', fontFamily: 'serif' }}
+            className="text-[10px] tracking-widest uppercase hover:opacity-70 transition-opacity cursor-pointer"
+            style={{ color: '#C67F85', fontFamily: 'serif' }}
           >
             See Our Full Story →
           </button>
@@ -493,36 +493,43 @@ export function ScrapbookMain({ guestName, onNavigate }: ScrapbookMainProps) {
       <footer className="relative z-10 py-12 flex flex-col items-center gap-6 px-6">
         <PearlChain width={280} />
 
-        <WaxSeal size={80} />
+        <WaxSeal monogram={couple.monogram} size={80} color="#C67F85" accentColor="#FAF8F5" />
 
         <div className="text-center">
           <p
             className="text-2xl italic"
-            style={{ color: '#5E1924', fontFamily: 'Georgia, serif' }}
+            style={{ color: '#C67F85', fontFamily: 'Georgia, serif' }}
           >
             {couple.groomName} &amp; {couple.brideName}
           </p>
           <p
             className="text-[10px] tracking-[0.3em] uppercase mt-2"
-            style={{ color: '#6B7028', fontFamily: 'serif' }}
+            style={{ color: '#896c4a', fontFamily: 'serif' }}
           >
             {couple.weddingDateFormatted} · {couple.location}
           </p>
         </div>
 
         <p
-          className="text-xs italic text-center max-w-xs opacity-50"
-          style={{ color: '#2C2A29', fontFamily: 'Georgia, serif' }}
+          className="text-xs italic text-center max-w-xs opacity-70"
+          style={{ color: '#896c4a', fontFamily: 'Georgia, serif' }}
         >
-          &ldquo;And they lived happily every after.&rdquo;
+          &ldquo;And they lived happily ever after.&rdquo;
         </p>
 
-        <div className="flex items-center gap-4 opacity-30">
-          <div className="h-px w-16" style={{ background: '#D4AF37' }} />
-          <span style={{ color: '#D4AF37', fontSize: 10 }}>✦</span>
-          <div className="h-px w-16" style={{ background: '#D4AF37' }} />
+        <div className="flex items-center gap-4 opacity-50">
+          <div className="h-px w-16" style={{ background: '#C67F85' }} />
+          <span style={{ color: '#C67F85', fontSize: 10 }}>✦</span>
+          <div className="h-px w-16" style={{ background: '#C67F85' }} />
         </div>
       </footer>
+
+      {/* ══════════════════════════════════════
+          RSVP SECTION (inline at the very bottom)
+      ══════════════════════════════════════ */}
+      <section className="relative z-10 pb-8">
+        <RsvpSection guestName={guestName} inline />
+      </section>
     </div>
   );
 }
@@ -542,38 +549,38 @@ export function DetailsView({ onBack }: DetailsViewProps) {
       exit={{ opacity: 0, y: 40 }}
       transition={{ duration: 0.5 }}
       className="min-h-screen"
-      style={{ background: '#FAF7F2' }}
+      style={{ background: '#FAF8F5' }}
     >
       <div className="p-6">
         <button
           onClick={onBack}
-          className="text-[11px] tracking-[0.25em] uppercase flex items-center gap-2 opacity-60 hover:opacity-100 transition-opacity mb-8"
-          style={{ color: '#2C2A29', fontFamily: 'serif' }}
+          className="text-[11px] tracking-[0.25em] uppercase flex items-center gap-2 opacity-70 hover:opacity-100 transition-opacity mb-8 cursor-pointer"
+          style={{ color: '#896c4a', fontFamily: 'serif' }}
         >
           ← Go Back
         </button>
 
         <div className="max-w-sm mx-auto flex flex-col gap-8">
           <div className="text-center">
-            <p className="text-[9px] tracking-[0.4em] uppercase mb-2" style={{ color: '#6B7028', fontFamily: 'serif' }}>The Wedding</p>
-            <h2 className="text-3xl italic" style={{ color: '#5E1924', fontFamily: 'Georgia, serif' }}>Details</h2>
+            <p className="text-[9px] tracking-[0.4em] uppercase mb-2" style={{ color: '#896c4a', fontFamily: 'serif' }}>The Wedding</p>
+            <h2 className="text-3xl italic" style={{ color: '#C67F85', fontFamily: 'Georgia, serif' }}>Details</h2>
           </div>
 
           <PearlChain width={280} className="mx-auto" />
 
           {/* Venue */}
-          <div className="p-6 relative" style={{ background: '#F3EFEA', border: '1px solid rgba(212,175,55,0.3)' }}>
-            <ScallopedCardOutline color="#D4AF37" />
+          <div className="p-6 relative" style={{ background: '#CCDECB', border: '1px solid rgba(137, 108, 74, 0.25)' }}>
+            <ScallopedCardOutline color="#FAF8F5" />
             <div className="relative z-10 flex flex-col gap-3">
-              <p className="text-[9px] tracking-widest uppercase" style={{ color: '#6B7028', fontFamily: 'serif' }}>Venue</p>
-              <p className="text-lg italic" style={{ color: '#5E1924', fontFamily: 'Georgia, serif' }}>{couple.venue}</p>
-              <p className="text-xs opacity-70 leading-relaxed" style={{ color: '#2C2A29', fontFamily: 'serif' }}>{couple.venueAddress}</p>
+              <p className="text-[9px] tracking-widest uppercase" style={{ color: '#896c4a', fontFamily: 'serif' }}>Venue</p>
+              <p className="text-lg italic" style={{ color: '#896c4a', fontFamily: 'Georgia, serif' }}>{couple.venue}</p>
+              <p className="text-xs opacity-85 leading-relaxed" style={{ color: '#896c4a', fontFamily: 'serif' }}>{couple.venueAddress}</p>
               <a
                 href={couple.googleMapsUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 text-[10px] tracking-wider uppercase py-2 px-4 mt-2 self-start"
-                style={{ background: '#6B7028', color: '#FAF7F2', fontFamily: 'serif' }}
+                style={{ background: '#C67F85', color: '#FAF8F5', fontFamily: 'serif' }}
               >
                 <MapPin size={10} />
                 Open in Maps
@@ -583,7 +590,7 @@ export function DetailsView({ onBack }: DetailsViewProps) {
 
           {/* Schedule */}
           <div>
-            <p className="text-[9px] tracking-widest uppercase mb-4" style={{ color: '#6B7028', fontFamily: 'serif' }}>Schedule</p>
+            <p className="text-[9px] tracking-widest uppercase mb-4" style={{ color: '#896c4a', fontFamily: 'serif' }}>Schedule</p>
             <div className="flex flex-col">
               {schedule.map((item, i) => (
                 <motion.div
@@ -593,11 +600,11 @@ export function DetailsView({ onBack }: DetailsViewProps) {
                   transition={{ delay: i * 0.08 }}
                   viewport={{ once: true }}
                   className="flex items-center gap-4 py-3"
-                  style={{ borderBottom: i < schedule.length - 1 ? '1px solid rgba(212,175,55,0.2)' : 'none' }}
+                  style={{ borderBottom: i < schedule.length - 1 ? '1px solid rgba(198, 127, 133, 0.25)' : 'none' }}
                 >
-                  <span className="text-[10px] tabular-nums w-12 shrink-0" style={{ color: '#6B7028', fontFamily: 'serif' }}>{item.time}</span>
-                  <div className="w-1.5 h-1.5 rounded-full shrink-0" style={{ background: '#D4AF37' }} />
-                  <span className="text-xs" style={{ color: '#2C2A29', fontFamily: 'Georgia, serif' }}>{item.label}</span>
+                  <span className="text-[10px] tabular-nums w-12 shrink-0" style={{ color: '#C67F85', fontFamily: 'serif' }}>{item.time}</span>
+                  <div className="w-1.5 h-1.5 rounded-full shrink-0" style={{ background: '#896c4a' }} />
+                  <span className="text-xs" style={{ color: '#896c4a', fontFamily: 'Georgia, serif' }}>{item.label}</span>
                 </motion.div>
               ))}
             </div>
@@ -605,8 +612,8 @@ export function DetailsView({ onBack }: DetailsViewProps) {
 
           {/* Dress Code */}
           <div>
-            <p className="text-[9px] tracking-widest uppercase mb-2" style={{ color: '#6B7028', fontFamily: 'serif' }}>Dress Code</p>
-            <p className="text-sm italic mb-4" style={{ color: '#5E1924', fontFamily: 'Georgia, serif' }}>{dressCode.label}</p>
+            <p className="text-[9px] tracking-widest uppercase mb-2" style={{ color: '#896c4a', fontFamily: 'serif' }}>Dress Code</p>
+            <p className="text-sm italic mb-4" style={{ color: '#C67F85', fontFamily: 'Georgia, serif' }}>{dressCode.label}</p>
             <div className="flex gap-3">
               {dressCode.palette.map((swatch) => (
                 <div key={swatch.name} className="flex flex-col items-center gap-1.5">
@@ -614,11 +621,11 @@ export function DetailsView({ onBack }: DetailsViewProps) {
                     className="w-10 h-10 rounded-full"
                     style={{
                       background: swatch.hex,
-                      border: '1px solid rgba(0,0,0,0.1)',
-                      boxShadow: '0 2px 6px rgba(0,0,0,0.12)',
+                      border: '1px solid rgba(137, 108, 74, 0.2)',
+                      boxShadow: '0 2px 6px rgba(137, 108, 74, 0.14)',
                     }}
                   />
-                  <span className="text-[8px] text-center leading-tight" style={{ color: '#2C2A29', fontFamily: 'serif', maxWidth: 40 }}>
+                  <span className="text-[8px] text-center leading-tight" style={{ color: '#896c4a', fontFamily: 'serif', maxWidth: 44 }}>
                     {swatch.name}
                   </span>
                 </div>
@@ -638,7 +645,15 @@ interface StoryViewProps {
   onBack: () => void;
 }
 
+function getYouTubeEmbedUrl(url: string): string | null {
+  const match = url.match(
+    /(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/
+  );
+  return match ? `https://www.youtube.com/embed/${match[1]}` : null;
+}
+
 export function StoryView({ onBack }: StoryViewProps) {
+  const youtubeEmbedUrl = storyVideo.src ? getYouTubeEmbedUrl(storyVideo.src) : null;
   return (
     <motion.div
       initial={{ opacity: 0, y: 40 }}
@@ -646,24 +661,87 @@ export function StoryView({ onBack }: StoryViewProps) {
       exit={{ opacity: 0, y: 40 }}
       transition={{ duration: 0.5 }}
       className="min-h-screen"
-      style={{ background: '#FAF7F2' }}
+      style={{ background: '#FAF8F5' }}
     >
       <div className="p-6">
         <button
           onClick={onBack}
-          className="text-[11px] tracking-[0.25em] uppercase flex items-center gap-2 opacity-60 hover:opacity-100 transition-opacity mb-8"
-          style={{ color: '#2C2A29', fontFamily: 'serif' }}
+          className="text-[11px] tracking-[0.25em] uppercase flex items-center gap-2 opacity-70 hover:opacity-100 transition-opacity mb-8 cursor-pointer"
+          style={{ color: '#896c4a', fontFamily: 'serif' }}
         >
           ← Go Back
         </button>
 
         <div className="max-w-sm mx-auto flex flex-col gap-8">
           <div className="text-center">
-            <p className="text-[9px] tracking-[0.4em] uppercase mb-2" style={{ color: '#6B7028', fontFamily: 'serif' }}>A Love Story</p>
-            <h2 className="text-3xl italic" style={{ color: '#5E1924', fontFamily: 'Georgia, serif' }}>Our Story</h2>
+            <p className="text-[9px] tracking-[0.4em] uppercase mb-2" style={{ color: '#896c4a', fontFamily: 'serif' }}>A Love Story</p>
+            <h2 className="text-3xl italic" style={{ color: '#C67F85', fontFamily: 'Georgia, serif' }}>Our Story</h2>
           </div>
 
           <PearlChain width={280} className="mx-auto" />
+
+          {/* Video placeholder / player at the top before polaroid photos */}
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6 }}
+            className="p-2.5 rounded-[2px]"
+            style={{
+              background: '#FAF8F5',
+              border: '1px solid rgba(137, 108, 74, 0.22)',
+              boxShadow: '2px 4px 20px rgba(137, 108, 74, 0.18)',
+            }}
+          >
+            <div
+              className="relative w-full aspect-video overflow-hidden flex flex-col items-center justify-center"
+              style={{ background: '#CCDECB' }}
+            >
+              {youtubeEmbedUrl ? (
+                <iframe
+                  src={youtubeEmbedUrl}
+                  title={storyVideo.caption}
+                  className="w-full h-full border-0"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                  allowFullScreen
+                />
+              ) : storyVideo.src ? (
+                <video
+                  src={storyVideo.src}
+                  poster={storyVideo.poster || undefined}
+                  controls
+                  playsInline
+                  className="w-full h-full object-cover"
+                />
+              ) : (
+                <div className="flex flex-col items-center justify-center gap-2 px-4 text-center">
+                  <div
+                    className="w-12 h-12 rounded-full flex items-center justify-center"
+                    style={{
+                      background: '#C67F85',
+                      boxShadow: '0 4px 12px rgba(137, 108, 74, 0.25)',
+                    }}
+                  >
+                    <svg width="16" height="16" viewBox="0 0 16 16" fill="#FAF8F5">
+                      <polygon points="4,2 14,8 4,14" />
+                    </svg>
+                  </div>
+                  <p
+                    className="text-xs italic mt-1"
+                    style={{ color: '#896c4a', fontFamily: 'Georgia, serif' }}
+                  >
+                    {storyVideo.caption}
+                  </p>
+                  <p
+                    className="text-[9px] tracking-widest uppercase opacity-70"
+                    style={{ color: '#896c4a', fontFamily: 'serif' }}
+                  >
+                    Video Placeholder · 16:9
+                  </p>
+                </div>
+              )}
+            </div>
+          </motion.div>
 
           {/* Polaroid grid */}
           <div className="grid grid-cols-2 gap-6">
@@ -684,9 +762,9 @@ export function StoryView({ onBack }: StoryViewProps) {
             <PearlChain width={280} className="mx-auto mb-6" />
             <p
               className="text-sm italic leading-relaxed"
-              style={{ color: '#2C2A29', fontFamily: 'Georgia, serif', opacity: 0.75 }}
+              style={{ color: '#896c4a', fontFamily: 'Georgia, serif', opacity: 0.85 }}
             >
-              Every story has a beginning. Ours started with a smile across a vineyard, grew through daily rituals, blossomed with a question under the stars, and now leads us here — to forever.
+              Every story has a beginning. Ours started with a smile, grew through daily rituals, blossomed with a promise, and now leads us here — to forever.
             </p>
           </div>
         </div>
