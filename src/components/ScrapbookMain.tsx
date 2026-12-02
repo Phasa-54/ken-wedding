@@ -1,13 +1,12 @@
 'use client';
 
 import { useRef } from 'react';
-import { motion, useScroll, useTransform } from 'framer-motion';
+import { motion } from 'framer-motion';
 import Image from 'next/image';
-import { MapPin, Clock, ChevronRight } from 'lucide-react';
+import { MapPin, Clock, ChevronRight, Calendar } from 'lucide-react';
 import { ScallopedCardOutline } from './svg/ScallopedCard';
 import { PearlChain } from './svg/PearlChain';
 import { WaxSeal } from './svg/WaxSeal';
-import { Dahlia, CallaLily, HangingAmaranthus, FloralSprig } from './svg/BotanicalCollage';
 import { CountdownOverlay } from './CountdownOverlay';
 import { RsvpSection } from './RsvpSection';
 import {
@@ -151,9 +150,6 @@ function CutoutNav({
 
 export function ScrapbookMain({ guestName, onNavigate }: ScrapbookMainProps) {
   const containerRef = useRef<HTMLDivElement>(null);
-  const { scrollYProgress } = useScroll({ container: containerRef });
-  const floralY = useTransform(scrollYProgress, [0, 1], [0, -60]);
-  const floralRotate = useTransform(scrollYProgress, [0, 1], [0, 15]);
 
   return (
     <div
@@ -174,22 +170,6 @@ export function ScrapbookMain({ guestName, onNavigate }: ScrapbookMainProps) {
           HERO — Scalloped Dusty Pink Card
       ══════════════════════════════════════ */}
       <section className="relative flex flex-col items-center pt-10 pb-16 px-6 overflow-hidden">
-        {/* Floating botanical cutouts */}
-        <motion.div
-          className="absolute -left-4 top-10 pointer-events-none"
-          style={{ y: floralY, rotate: floralRotate }}
-        >
-          <CallaLily size={80} color="#CCDECB" stemColor="#b6a48c" />
-        </motion.div>
-        <motion.div
-          className="absolute -right-2 top-20 pointer-events-none"
-          style={{ y: floralY }}
-          animate={{ rotate: [0, 5, 0] }}
-          transition={{ duration: 6, repeat: Infinity, ease: 'easeInOut' }}
-        >
-          <HangingAmaranthus height={100} color="#b6a48c" />
-        </motion.div>
-
         {/* The main scalloped card */}
         <motion.div
           initial={{ opacity: 0, y: 50 }}
@@ -278,20 +258,36 @@ export function ScrapbookMain({ guestName, onNavigate }: ScrapbookMainProps) {
             </div>
           </div>
 
-          {/* Tilted botanical overlays */}
+          {/* Tilted watercolor floral overlays */}
           <motion.div
-            className="absolute -right-6 -top-6 pointer-events-none"
-            animate={{ rotate: [3, 8, 3] }}
-            transition={{ duration: 5, repeat: Infinity, ease: 'easeInOut' }}
+            className="absolute -right-10 -top-8 w-36 pointer-events-none select-none z-20"
+            animate={{ rotate: [2, 6, 2] }}
+            transition={{ duration: 6, repeat: Infinity, ease: 'easeInOut' }}
           >
-            <Dahlia size={64} color="#CCDECB" />
+            <Image
+              src="/images/ornaments/watercolor%20wedding.png"
+              alt=""
+              aria-hidden="true"
+              width={180}
+              height={120}
+              className="w-full h-auto"
+              style={{ filter: 'drop-shadow(0 6px 12px rgba(85, 75, 57, 0.16))' }}
+            />
           </motion.div>
           <motion.div
-            className="absolute -left-4 -bottom-4 pointer-events-none"
-            animate={{ rotate: [-5, 0, -5] }}
+            className="absolute -left-10 -bottom-7 w-36 pointer-events-none select-none z-20"
+            animate={{ rotate: [-4, 1, -4] }}
             transition={{ duration: 7, repeat: Infinity, ease: 'easeInOut' }}
           >
-            <FloralSprig size={56} color="#b6a48c" />
+            <Image
+              src="/images/ornaments/watercolor%20floral.png"
+              alt=""
+              aria-hidden="true"
+              width={180}
+              height={120}
+              className="w-full h-auto"
+              style={{ filter: 'drop-shadow(0 6px 12px rgba(85, 75, 57, 0.16))' }}
+            />
           </motion.div>
         </motion.div>
 
@@ -378,6 +374,20 @@ export function ScrapbookMain({ guestName, onNavigate }: ScrapbookMainProps) {
       ══════════════════════════════════════ */}
       <section className="px-6 py-10 relative z-10">
         <PearlChain width={280} className="mx-auto mb-8" />
+        <PearlChain width={280} className="mx-auto mb-5" />
+
+        {/* Horizontal watercolor floral crown */}
+        <div className="flex justify-center mb-3 pointer-events-none select-none">
+          <Image
+            src="/images/ornaments/watercolor%20rose.png"
+            alt=""
+            aria-hidden="true"
+            width={220}
+            height={146}
+            className="w-48 h-auto opacity-95"
+            style={{ filter: 'drop-shadow(0 4px 10px rgba(182, 164, 140, 0.15))' }}
+          />
+        </div>
 
         <motion.div
           initial={{ opacity: 0, y: 30 }}
@@ -392,60 +402,213 @@ export function ScrapbookMain({ guestName, onNavigate }: ScrapbookMainProps) {
             Save the Date
           </p>
 
-          {/* Venue card */}
-          <div
-            className="p-5 relative"
-            style={{
-              background: '#CCDECB',
-              border: '1px solid rgba(182, 164, 140, 0.25)',
-              boxShadow: '2px 2px 12px rgba(182, 164, 140, 0.1)',
-            }}
+          {/* Islamic Greeting & Intro */}
+          <div className="text-center space-y-2.5 px-1">
+            <p
+              className="text-xs italic font-semibold"
+              style={{ color: '#554B39', fontFamily: 'Georgia, serif' }}
+            >
+              Assalamu&apos;alaikum Warahmatullahi Wabarakatuh.
+            </p>
+            <p
+              className="text-[11px] leading-relaxed"
+              style={{ color: '#6E624B', fontFamily: 'serif' }}
+            >
+              Dengan memohon rahmat dan ridho Allah SWT, kami mengundang
+              Bapak/Ibu/Saudara/i untuk menghadiri pernikahan putra-putri kami,
+            </p>
+          </div>
+
+          {/* Couple & Parents Two-Column */}
+          <div className="grid grid-cols-[1fr_auto_1fr] items-stretch gap-3 py-2">
+            <div className="text-center flex flex-col justify-start">
+              <p
+                className="text-[12px] font-semibold leading-snug mb-1.5"
+                style={{ color: '#554B39', fontFamily: 'Georgia, serif' }}
+              >
+                Firdaus Cahyatun Nufus, S.Fil
+              </p>
+              <p
+                className="text-[10px] leading-relaxed"
+                style={{ color: '#6E624B', fontFamily: 'serif' }}
+              >
+                Putra dari
+                <br />
+                Bpk. Supamit Purwowidodo (Alm)
+                <br />
+                dan Ibu Salinah
+              </p>
+            </div>
+
+            <div
+              className="w-px my-1"
+              style={{ background: 'rgba(182, 164, 140, 0.45)' }}
+            />
+
+            <div className="text-center flex flex-col justify-start">
+              <p
+                className="text-[12px] font-semibold leading-snug mb-1.5"
+                style={{ color: '#554B39', fontFamily: 'Georgia, serif' }}
+              >
+                Ken Zahidah
+              </p>
+              <p
+                className="text-[10px] leading-relaxed"
+                style={{ color: '#6E624B', fontFamily: 'serif' }}
+              >
+                Putri dari
+                <br />
+                Bpk. Mohammad Isa (Alm.)
+                <br />
+                dan Ibu Tarwiasih
+                <br />
+                / Gowie Andegre
+              </p>
+            </div>
+          </div>
+
+          <p
+            className="text-center text-[11px]"
+            style={{ color: '#6E624B', fontFamily: 'serif' }}
           >
-            <div className="flex items-start gap-3">
-              <MapPin size={16} color="#C9A49A" className="mt-1 shrink-0" />
-              <div>
-                <p
-                  className="text-xs font-semibold mb-1"
-                  style={{ color: '#b6a48c', fontFamily: 'Georgia, serif' }}
+            yang Insya Allah akan diselenggarakan pada :
+          </p>
+
+          {/* Event Cards with Center Icons */}
+          <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-2.5">
+            {/* Akad & Resepsi Card */}
+            <div
+              className="p-1.5 rounded-xl"
+              style={{
+                border: '1.5px solid #b6a48c',
+                background: '#FAF8F5',
+                boxShadow: '2px 3px 12px rgba(182, 164, 140, 0.16)',
+              }}
+            >
+              <div
+                className="rounded-lg px-2.5 py-3.5 text-center flex flex-col items-center justify-center min-h-[158px]"
+                style={{ background: '#C9A49A' }}
+              >
+                <span
+                  className="px-2.5 py-0.5 rounded-full text-[8px] font-semibold tracking-[0.12em] uppercase mb-2.5"
+                  style={{
+                    background: '#FAF8F5',
+                    color: '#554B39',
+                    fontFamily: 'serif',
+                  }}
                 >
-                  {couple.venue}
+                  Akad &amp; Resepsi
+                </span>
+                <p
+                  className="text-[11px] tracking-[0.14em] uppercase"
+                  style={{ color: '#FAF8F5', fontFamily: 'Georgia, serif' }}
+                >
+                  Senin
                 </p>
                 <p
-                  className="text-[11px] opacity-85 leading-relaxed"
-                  style={{ color: '#b6a48c', fontFamily: 'serif' }}
+                  className="text-2xl font-semibold leading-tight my-0.5"
+                  style={{ color: '#FAF8F5', fontFamily: 'Georgia, serif' }}
                 >
-                  {couple.venueAddress}
+                  21
+                </p>
+                <p
+                  className="text-[10px] mb-2"
+                  style={{ color: '#FAF8F5', fontFamily: 'serif' }}
+                >
+                  Desember 2026
+                </p>
+                <p
+                  className="text-[9px] leading-snug"
+                  style={{ color: 'rgba(250, 248, 245, 0.92)', fontFamily: 'serif' }}
+                >
+                  Pukul : 08.00 WIB
+                  <br />
+                  s/d 10.00 WIB
+                </p>
+              </div>
+            </div>
+
+            {/* Center Calendar & Clock Icons */}
+            <div className="flex flex-col items-center justify-center gap-4 px-0.5">
+              <div
+                className="p-2 rounded-lg"
+                style={{
+                  background: '#CCDECB',
+                  border: '1px solid rgba(182, 164, 140, 0.35)',
+                }}
+              >
+                <Calendar size={20} color="#554B39" strokeWidth={1.6} />
+              </div>
+              <div
+                className="p-2 rounded-full"
+                style={{
+                  background: '#FAF8F5',
+                  border: '1px solid rgba(182, 164, 140, 0.45)',
+                }}
+              >
+                <Clock size={20} color="#C9A49A" strokeWidth={1.6} />
+              </div>
+            </div>
+
+            {/* Walimatul Ursy Card */}
+            <div
+              className="p-1.5 rounded-xl"
+              style={{
+                border: '1.5px solid #b6a48c',
+                background: '#FAF8F5',
+                boxShadow: '2px 3px 12px rgba(182, 164, 140, 0.16)',
+              }}
+            >
+              <div
+                className="rounded-lg px-2.5 py-3.5 text-center flex flex-col items-center justify-center min-h-[158px]"
+                style={{ background: '#CCDECB' }}
+              >
+                <span
+                  className="px-2.5 py-0.5 rounded-full text-[8px] font-semibold tracking-[0.12em] uppercase mb-2.5"
+                  style={{
+                    background: '#FAF8F5',
+                    color: '#554B39',
+                    fontFamily: 'serif',
+                  }}
+                >
+                  Walimatul Ursy
+                </span>
+                <p
+                  className="text-[11px] tracking-[0.12em] uppercase"
+                  style={{ color: '#554B39', fontFamily: 'Georgia, serif' }}
+                >
+                  Sabtu-Ahad
+                </p>
+                <p
+                  className="text-2xl font-semibold leading-tight my-0.5"
+                  style={{ color: '#554B39', fontFamily: 'Georgia, serif' }}
+                >
+                  19-20
+                </p>
+                <p
+                  className="text-[10px]"
+                  style={{ color: '#554B39', fontFamily: 'serif' }}
+                >
+                  Desember 2026
                 </p>
               </div>
             </div>
           </div>
 
-          {/* Timeline */}
-          <div className="flex flex-col gap-3">
-            {schedule.slice(0, 4).map((item, i) => (
-              <motion.div
-                key={i}
-                initial={{ opacity: 0, x: 20 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                transition={{ delay: i * 0.08 }}
-                viewport={{ once: true }}
-                className="flex items-center gap-4"
-              >
-                <div className="flex items-center gap-2 w-16 shrink-0">
-                  <Clock size={10} color="#C9A49A" />
-                  <span
-                    className="text-[10px] tabular-nums"
-                    style={{ color: '#b6a48c', fontFamily: 'serif' }}
-                  >
-                    {item.time}
-                  </span>
-                </div>
-                <div className="w-1.5 h-1.5 rounded-full shrink-0" style={{ background: '#C9A49A' }} />
-                <span className="text-xs" style={{ color: '#b6a48c', fontFamily: 'Georgia, serif' }}>
-                  {item.label}
-                </span>
-              </motion.div>
-            ))}
+          {/* Venue Address Footer */}
+          <div className="text-center pt-1">
+            <p
+              className="text-xs font-semibold"
+              style={{ color: '#554B39', fontFamily: 'Georgia, serif' }}
+            >
+              Kediaman Mempelai Wanita
+            </p>
+            <p
+              className="text-[11px] mt-0.5"
+              style={{ color: '#6E624B', fontFamily: 'serif' }}
+            >
+              Grecol RT. 05 / RW. 04 Kalimanah Purbalingga
+            </p>
           </div>
         </motion.div>
       </section>
@@ -493,7 +656,19 @@ export function ScrapbookMain({ guestName, onNavigate }: ScrapbookMainProps) {
       <footer className="relative z-10 py-12 flex flex-col items-center gap-6 px-6">
         <PearlChain width={280} />
 
-        <WaxSeal monogram={couple.monogram} size={80} color="#C9A49A" accentColor="#FAF8F5" />
+        <div className="relative flex items-center justify-center">
+          <Image
+            src="/images/ornaments/dusty%20rose.png"
+            alt=""
+            aria-hidden="true"
+            width={160}
+            height={160}
+            className="absolute w-36 h-auto opacity-30 pointer-events-none select-none"
+          />
+          <div className="relative z-10">
+            <WaxSeal monogram={couple.monogram} size={80} color="#C9A49A" accentColor="#FAF8F5" />
+          </div>
+        </div>
 
         <div className="text-center">
           <p
@@ -510,12 +685,68 @@ export function ScrapbookMain({ guestName, onNavigate }: ScrapbookMainProps) {
           </p>
         </div>
 
-        <p
-          className="text-xs italic text-center max-w-xs opacity-70"
-          style={{ color: '#b6a48c', fontFamily: 'Georgia, serif' }}
+        <div
+          className="max-w-xs mx-auto px-5 py-6 rounded-sm text-center space-y-3"
+          style={{
+            background: 'rgba(255, 255, 255, 0.55)',
+            border: '1px solid rgba(182, 164, 140, 0.28)',
+            boxShadow: '0 4px 16px rgba(182, 164, 140, 0.1)',
+          }}
         >
-          &ldquo;And they lived happily ever after.&rdquo;
-        </p>
+          <div className="space-y-1">
+            <p
+              className="text-xs italic leading-relaxed"
+              style={{ color: '#554B39', fontFamily: 'Georgia, serif' }}
+            >
+              &ldquo;Hope. It is the only thing stronger than fear. Remember who the real enemy is.&rdquo;
+            </p>
+            <p
+              className="text-[10px] tracking-[0.2em] uppercase"
+              style={{ color: '#C9A49A', fontFamily: 'serif' }}
+            >
+              — The Hunger Games
+            </p>
+          </div>
+
+          <div className="h-px w-12 mx-auto" style={{ background: 'rgba(182, 164, 140, 0.35)' }} />
+
+          <p
+            className="text-[11px] leading-relaxed"
+            style={{ color: '#6E624B', fontFamily: 'serif' }}
+          >
+            Semoga di tengah dunia yang tak selalu berjalan sebagaimana mestinya, kita tidak kehilangan harapan, keberanian, dan kepedulian terhadap sesama. Semoga kita tidak sibuk mempertentangkan satu sama lain hingga lupa bahwa musuh terbesar kehidupan bersama adalah ketidakadilan, keserakahan, dan hilangnya rasa kemanusiaan.
+          </p>
+
+          <p
+            className="text-[11px] leading-relaxed"
+            style={{ color: '#6E624B', fontFamily: 'serif' }}
+          >
+            Harapan tidak akan mudah dipadamkan selama masih ada orang-orang yang bersedia memperjuangkannya. Sebab perubahan selalu membutuhkan mereka yang tidak berhenti percaya bahwa kehidupan yang lebih adil masih mungkin diperjuangkan.
+          </p>
+
+          <p
+            className="text-[11px] leading-relaxed"
+            style={{ color: '#6E624B', fontFamily: 'serif' }}
+          >
+            Semoga Allah SWT memberkahi pernikahan kami, melimpahkan sakinah, mawaddah, wa rahmah, serta menjadikan keluarga kami senantiasa tumbuh dalam kasih sayang, kejujuran, kepedulian, dan kebermanfaatan bagi sesama.
+          </p>
+
+          <div className="pt-1 space-y-1">
+            <p
+              className="text-[11px] italic"
+              style={{ color: '#554B39', fontFamily: 'Georgia, serif' }}
+            >
+              Terima kasih atas doa dan kehadiran Bapak/Ibu/Saudara/i.
+            </p>
+            <p
+              className="text-[11px] italic font-semibold"
+              style={{ color: '#554B39', fontFamily: 'Georgia, serif' }}
+            >
+              Wassalamu&apos;alaikum Warahmatullahi Wabarakatuh.
+            </p>
+          </div>
+        </div>
+        
 
         <div className="flex items-center gap-4 opacity-50">
           <div className="h-px w-16" style={{ background: '#C9A49A' }} />
@@ -562,6 +793,15 @@ export function DetailsView({ onBack }: DetailsViewProps) {
 
         <div className="max-w-sm mx-auto flex flex-col gap-8">
           <div className="text-center">
+            <Image
+              src="/images/ornaments/watercolor%20rose.png"
+              alt=""
+              aria-hidden="true"
+              width={200}
+              height={133}
+              className="w-44 h-auto mx-auto mb-2 pointer-events-none select-none opacity-95"
+              style={{ filter: 'drop-shadow(0 4px 10px rgba(182, 164, 140, 0.15))' }}
+            />
             <p className="text-[9px] tracking-[0.4em] uppercase mb-2" style={{ color: '#b6a48c', fontFamily: 'serif' }}>The Wedding</p>
             <h2 className="text-3xl italic" style={{ color: '#C9A49A', fontFamily: 'Georgia, serif' }}>Details</h2>
           </div>
@@ -674,6 +914,15 @@ export function StoryView({ onBack }: StoryViewProps) {
 
         <div className="max-w-sm mx-auto flex flex-col gap-8">
           <div className="text-center">
+            <Image
+              src="/images/ornaments/peony%201.png"
+              alt=""
+              aria-hidden="true"
+              width={130}
+              height={130}
+              className="w-28 h-auto mx-auto mb-2 pointer-events-none select-none opacity-90"
+              style={{ filter: 'drop-shadow(0 4px 10px rgba(182, 164, 140, 0.15))' }}
+            />
             <p className="text-[9px] tracking-[0.4em] uppercase mb-2" style={{ color: '#b6a48c', fontFamily: 'serif' }}>A Love Story</p>
             <h2 className="text-3xl italic" style={{ color: '#C9A49A', fontFamily: 'Georgia, serif' }}>Our Story</h2>
           </div>

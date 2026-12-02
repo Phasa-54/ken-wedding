@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import Image from 'next/image';
 import { motion, AnimatePresence } from 'framer-motion';
 import { PearlChain } from './svg/PearlChain';
 import { couple, rsvpDeadline, bankAccounts, type RsvpEntry } from '@/data/weddingData';
@@ -59,9 +60,19 @@ export function RsvpSection({ guestName, onBack, inline = false }: RsvpSectionPr
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
       transition={{ duration: 0.5 }}
-      className={`${inline ? 'py-12' : 'min-h-screen'} flex flex-col`}
+      className={`${inline ? 'py-12' : 'min-h-screen'} flex flex-col relative overflow-hidden`}
       style={{ background: '#FAF8F5' }}
     >
+      {/* Subtle peony corner ornament */}
+      <Image
+        src="/images/ornaments/peony%201.png"
+        alt=""
+        aria-hidden="true"
+        width={130}
+        height={130}
+        className="absolute -top-4 -right-6 w-28 h-auto pointer-events-none select-none opacity-75"
+        style={{ filter: 'drop-shadow(0 4px 10px rgba(182, 164, 140, 0.16))' }}
+      />
       {/* Back button (only in overlay mode) */}
       {!inline && onBack && (
         <div className="p-6">

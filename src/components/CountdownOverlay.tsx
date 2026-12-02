@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import Image from 'next/image';
 import { motion } from 'framer-motion';
 import { couple } from '@/data/weddingData';
 
@@ -48,7 +49,7 @@ export function CountdownOverlay({ onBack, inline = false }: CountdownOverlayPro
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
       transition={{ duration: 0.5 }}
-      className={`${inline ? 'py-12' : 'min-h-screen'} flex flex-col relative`}
+      className={`${inline ? 'py-12' : 'min-h-screen'} flex flex-col relative overflow-hidden`}
       style={{ background: '#CCDECB' }}
     >
       {/* Paper grain */}
@@ -72,11 +73,30 @@ export function CountdownOverlay({ onBack, inline = false }: CountdownOverlayPro
         </div>
       )}
 
+      {/* Subtle corner floral accent */}
+      <Image
+        src="/images/ornaments/peony%202.png"
+        alt=""
+        aria-hidden="true"
+        width={130}
+        height={130}
+        className="absolute -bottom-6 -right-6 w-28 h-auto pointer-events-none select-none opacity-65"
+        style={{ filter: 'drop-shadow(0 4px 10px rgba(85, 75, 57, 0.12))' }}
+      />
+
       {/* Content */}
       <div className={`relative z-10 flex-1 flex flex-col items-center justify-center px-6 ${inline ? '' : 'pb-12'}`}>
         {/* Top flourish */}
         <div className="mb-8 flex flex-col items-center gap-3">
-          <div className="text-3xl">🌿</div>
+          <Image
+            src="/images/ornaments/sage%20eucalyptus%20nowm.png"
+            alt=""
+            aria-hidden="true"
+            width={64}
+            height={64}
+            className="w-14 h-14 object-contain pointer-events-none select-none"
+            style={{ filter: 'drop-shadow(0 3px 6px rgba(85, 75, 57, 0.14))' }}
+          />
           <p
             className="text-[10px] tracking-[0.4em] uppercase"
             style={{ color: '#b6a48c', fontFamily: 'serif' }}

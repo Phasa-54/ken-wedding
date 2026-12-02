@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import Image from 'next/image';
 import { motion, AnimatePresence } from 'framer-motion';
 import { WaxSeal } from './svg/WaxSeal';
 import { couple } from '@/data/weddingData';
@@ -46,6 +47,26 @@ export function EnvelopeCover({ guestName, onStartOpen, onOpen }: EnvelopeCoverP
 
           {/* Envelope + CTA wrapper */}
           <div className="relative w-full max-w-[340px] flex flex-col items-center" style={{ perspective: '1200px' }}>
+            {/* Soft botanical corner ornaments behind the envelope */}
+            <Image
+              src="/images/ornaments/sage%20eucalyptus%20nowm.png"
+              alt=""
+              aria-hidden="true"
+              width={140}
+              height={140}
+              className="absolute -top-14 -left-10 w-28 h-auto pointer-events-none select-none opacity-80 -rotate-12"
+              style={{ filter: 'drop-shadow(0 6px 12px rgba(85, 75, 57, 0.14))' }}
+            />
+            <Image
+              src="/images/ornaments/dusty%20rose.png"
+              alt=""
+              aria-hidden="true"
+              width={120}
+              height={120}
+              className="absolute bottom-12 -right-9 w-28 h-auto pointer-events-none select-none opacity-90"
+              style={{ filter: 'drop-shadow(0 6px 12px rgba(85, 75, 57, 0.18))' }}
+            />
+
             {/* Envelope stage */}
             <div
               className="relative w-full"
@@ -252,7 +273,7 @@ export function EnvelopeCover({ guestName, onStartOpen, onOpen }: EnvelopeCoverP
               >
                 <span style={{ fontSize: 14 }}>🌿</span>
                 <span className="text-[6px] tracking-widest mt-0.5" style={{ color: '#FAF8F5' }}>
-                  JOGJA
+                  PBG
                 </span>
               </div>
             </div>

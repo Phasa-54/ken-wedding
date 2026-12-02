@@ -10,9 +10,9 @@ export const couple = {
   monogram: "K & F",
   weddingDate: new Date("2026-12-21T09:00:00"),
   weddingDateFormatted: "21 · 12 · 26",
-  venue: "Keraton Ngayogyakarta Hadiningrat",
-  location: "Yogyakarta, Indonesia",
-  venueAddress: "Jl. Rotowijayan No.1, Panembahan, Kec. Kraton, Kota Yogyakarta, Daerah Istimewa Yogyakarta 55131",
+  venue: "Kediaman Mempelai Wanita",
+  location: "Purbalingga, Indonesia",
+  venueAddress: "Grecol RT. 05 / RW. 04, Kec. Kalimanah, Kab. Purbalingga, Jawa Tengah",
   googleMapsUrl:
     "https://maps.google.com/",
   ceremonyTime: "09:00",
