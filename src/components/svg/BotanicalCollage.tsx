@@ -61,7 +61,7 @@ export function Dahlia({
         );
       })}
       {/* Centre */}
-      <circle cx="40" cy="40" r="7" fill="#C67F85" opacity="0.85" />
+      <circle cx="40" cy="40" r="7" fill="#C9A49A" opacity="0.85" />
     </svg>
   );
 }
@@ -69,7 +69,7 @@ export function Dahlia({
 export function CallaLily({
   size = 90,
   color = "#FAF8F5",
-  stemColor = "#896c4a",
+  stemColor = "#b6a48c",
   className = "",
 }: {
   size?: number;
@@ -110,7 +110,7 @@ export function CallaLily({
       {/* Spadix */}
       <path
         d="M 45 15 Q 47 35 48 60"
-        stroke="#C67F85"
+        stroke="#C9A49A"
         strokeWidth="3"
         fill="none"
         strokeLinecap="round"
@@ -121,7 +121,7 @@ export function CallaLily({
 
 export function HangingAmaranthus({
   height = 120,
-  color = "#C67F85",
+  color = "#C9A49A",
   className = "",
 }: {
   height?: number;
@@ -169,7 +169,7 @@ export function HangingAmaranthus({
 
 export function FloralSprig({
   size = 60,
-  color = "#896c4a",
+  color = "#b6a48c",
   className = "",
 }: {
   size?: number;
@@ -209,7 +209,7 @@ export function FloralSprig({
         opacity="0.6"
       />
       {/* Tiny flower */}
-      <circle cx="30" cy="13" r="4" fill="#C67F85" opacity="0.9" />
+      <circle cx="30" cy="13" r="4" fill="#C9A49A" opacity="0.9" />
       <circle cx="30" cy="13" r="2" fill="#FAF8F5" opacity="0.85" />
     </svg>
   );

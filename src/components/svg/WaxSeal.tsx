@@ -4,7 +4,7 @@ const round = (n: number) => Math.round(n * 100) / 100;
 export function WaxSeal({
   monogram = "K & F",
   size = 120,
-  color = "#C67F85",
+  color = "#C9A49A",
   accentColor = "#FAF8F5",
 }: {
   monogram?: string;

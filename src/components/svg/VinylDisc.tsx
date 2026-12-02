@@ -17,7 +17,7 @@ export function VinylDisc({
       xmlns="http://www.w3.org/2000/svg"
     >
       {/* Outer disc */}
-      <circle cx="28" cy="28" r="27" fill="#896c4a" />
+      <circle cx="28" cy="28" r="27" fill="#b6a48c" />
       <circle cx="28" cy="28" r="25" fill="#3D3629" />
       {/* Grooves */}
       {[21, 18, 15, 12].map((r, i) => (
@@ -27,13 +27,13 @@ export function VinylDisc({
           cy="28"
           r={r}
           fill="none"
-          stroke="#896c4a"
+          stroke="#b6a48c"
           strokeWidth="0.7"
           opacity="0.55"
         />
       ))}
       {/* Label */}
-      <circle cx="28" cy="28" r="9.5" fill="#C67F85" />
+      <circle cx="28" cy="28" r="9.5" fill="#C9A49A" />
       {/* Label detail */}
       <circle cx="28" cy="28" r="8" fill="none" stroke="#FAF8F5" strokeWidth="0.5" opacity="0.6" />
       <text

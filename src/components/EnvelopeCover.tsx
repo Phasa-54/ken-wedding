@@ -56,28 +56,31 @@ export function EnvelopeCover({ guestName, onStartOpen, onOpen }: EnvelopeCoverP
                 className="absolute inset-0 rounded-[4px]"
                 style={{
                   background: '#554B39',
-                  boxShadow: '0 22px 55px rgba(137, 108, 74, 0.35)',
+                  boxShadow: '0 22px 55px rgba(182, 164, 140, 0.35)',
                 }}
               />
 
-              {/* 2. Inner Pink Invitation Card — hidden inside pocket until card-rising */}
+              {/* 2. Inner Pink Invitation Card — tucked inside envelope, rises on open */}
               <motion.div
                 className="absolute left-4 right-4 rounded-[3px] flex flex-col items-center justify-center gap-1.5 px-4"
                 style={{
-                  top: 14,
-                  height: 210,
-                  background: 'linear-gradient(155deg, #CF8C92 0%, #C67F85 100%)',
+                  /* Start deeply inside the envelope (fully hidden behind front pocket) */
+                  top: 30,
+                  height: 190,
+                  background: 'linear-gradient(155deg, #D4ADA7 0%, #C9A49A 100%)',
                   border: '1px solid rgba(250, 248, 245, 0.7)',
-                  boxShadow: '0 8px 24px rgba(137, 108, 74, 0.25)',
+                  boxShadow: '0 8px 24px rgba(182, 164, 140, 0.25)',
                   zIndex: phase === 'card-rising' ? 25 : 5,
+                  /* Clip card so it stays invisible below flap line when closed */
+                  clipPath: phase === 'closed' ? 'inset(0 0 100% 0)' : undefined,
                 }}
-                initial={{ y: 0, opacity: 0 }}
+                initial={{ y: 60 }}
                 animate={
                   phase === 'card-rising'
-                    ? { y: -125, opacity: 1 }
+                    ? { y: -110 }
                     : phase === 'flap-opening'
-                      ? { y: -8, opacity: 1 }
-                      : { y: 0, opacity: 0 }
+                      ? { y: 20 }
+                      : { y: 60 }
                 }
                 transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
               >
@@ -117,7 +120,7 @@ export function EnvelopeCover({ guestName, onStartOpen, onOpen }: EnvelopeCoverP
                       <stop offset="100%" stopColor="#5F5440" />
                     </linearGradient>
                     <linearGradient id="envPocketRight" x1="1" y1="0" x2="0" y2="1">
-                      <stop offset="0%" stopColor="#896c4a" />
+                      <stop offset="0%" stopColor="#b6a48c" />
                       <stop offset="100%" stopColor="#5A503D" />
                     </linearGradient>
                     <linearGradient id="envPocketBottom" x1="0" y1="0" x2="0" y2="1">
@@ -186,7 +189,7 @@ export function EnvelopeCover({ guestName, onStartOpen, onOpen }: EnvelopeCoverP
                 >
                   <defs>
                     <linearGradient id="envTopFlap" x1="0" y1="0" x2="0" y2="1">
-                      <stop offset="0%" stopColor="#896c4a" />
+                      <stop offset="0%" stopColor="#b6a48c" />
                       <stop offset="100%" stopColor="#5B503D" />
                     </linearGradient>
                   </defs>
@@ -233,7 +236,7 @@ export function EnvelopeCover({ guestName, onStartOpen, onOpen }: EnvelopeCoverP
                 transition={{ duration: 0.35 }}
               >
                 <div style={{ filter: 'drop-shadow(0 6px 12px rgba(0,0,0,0.28))' }}>
-                  <WaxSeal monogram={couple.monogram} size={76} color="#C67F85" accentColor="#FAF8F5" />
+                  <WaxSeal monogram={couple.monogram} size={76} color="#C9A49A" accentColor="#FAF8F5" />
                 </div>
               </motion.button>
 
@@ -242,9 +245,9 @@ export function EnvelopeCover({ guestName, onStartOpen, onOpen }: EnvelopeCoverP
                 className="absolute -top-3 -right-2 w-10 h-12 flex flex-col items-center justify-center rotate-6 pointer-events-none"
                 style={{
                   zIndex: 35,
-                  background: '#C67F85',
+                  background: '#C9A49A',
                   border: '2px solid #FAF8F5',
-                  boxShadow: '0 4px 10px rgba(137, 108, 74, 0.25)',
+                  boxShadow: '0 4px 10px rgba(182, 164, 140, 0.25)',
                 }}
               >
                 <span style={{ fontSize: 14 }}>🌿</span>
@@ -260,17 +263,17 @@ export function EnvelopeCover({ guestName, onStartOpen, onOpen }: EnvelopeCoverP
               onClick={handleOpen}
               className="mt-8 w-full py-3.5 rounded-[3px] cursor-pointer"
               style={{
-                background: '#C67F85',
-                border: '1px solid #896c4a',
-                boxShadow: '0 8px 24px rgba(137, 108, 74, 0.22)',
+                background: '#C9A49A',
+                border: '1px solid #b6a48c',
+                boxShadow: '0 8px 24px rgba(182, 164, 140, 0.22)',
               }}
               animate={
                 phase === 'closed'
                   ? {
                       boxShadow: [
-                        '0 0 0 0 rgba(198, 127, 133, 0.45)',
-                        '0 0 0 10px rgba(198, 127, 133, 0)',
-                        '0 0 0 0 rgba(198, 127, 133, 0)',
+                        '0 0 0 0 rgba(201, 164, 154, 0.45)',
+                        '0 0 0 10px rgba(201, 164, 154, 0)',
+                        '0 0 0 0 rgba(201, 164, 154, 0)',
                       ],
                     }
                   : {}

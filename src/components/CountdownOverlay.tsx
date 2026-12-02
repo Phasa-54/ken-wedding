@@ -65,7 +65,7 @@ export function CountdownOverlay({ onBack, inline = false }: CountdownOverlayPro
           <button
             onClick={onBack}
             className="text-[11px] tracking-[0.25em] uppercase flex items-center gap-2 opacity-75 hover:opacity-100 transition-opacity cursor-pointer"
-            style={{ color: '#896c4a', fontFamily: 'serif' }}
+            style={{ color: '#b6a48c', fontFamily: 'serif' }}
           >
             ← Go Back
           </button>
@@ -79,19 +79,19 @@ export function CountdownOverlay({ onBack, inline = false }: CountdownOverlayPro
           <div className="text-3xl">🌿</div>
           <p
             className="text-[10px] tracking-[0.4em] uppercase"
-            style={{ color: '#896c4a', fontFamily: 'serif' }}
+            style={{ color: '#b6a48c', fontFamily: 'serif' }}
           >
             Counting Down To
           </p>
           <h2
             className="text-3xl italic text-center"
-            style={{ color: '#896c4a', fontFamily: 'Georgia, serif' }}
+            style={{ color: '#b6a48c', fontFamily: 'Georgia, serif' }}
           >
             {couple.groomName} &amp; {couple.brideName}
           </h2>
           <p
             className="text-sm tracking-widest font-medium"
-            style={{ color: '#C67F85', fontFamily: 'serif' }}
+            style={{ color: '#C9A49A', fontFamily: 'serif' }}
           >
             {couple.weddingDateFormatted}
           </p>
@@ -108,13 +108,13 @@ export function CountdownOverlay({ onBack, inline = false }: CountdownOverlayPro
               className="flex flex-col items-center justify-center py-6 px-4 relative"
               style={{
                 background: 'rgba(250, 248, 245, 0.72)',
-                border: '1px solid rgba(198, 127, 133, 0.55)',
-                boxShadow: '0 6px 18px rgba(137, 108, 74, 0.1)',
+                border: '1px solid rgba(201, 164, 154, 0.55)',
+                boxShadow: '0 6px 18px rgba(182, 164, 140, 0.1)',
               }}
             >
               {/* Corner ornaments */}
-              <span className="absolute top-1.5 left-1.5 text-[8px]" style={{ color: '#C67F85' }}>✦</span>
-              <span className="absolute top-1.5 right-1.5 text-[8px]" style={{ color: '#C67F85' }}>✦</span>
+              <span className="absolute top-1.5 left-1.5 text-[8px]" style={{ color: '#C9A49A' }}>✦</span>
+              <span className="absolute top-1.5 right-1.5 text-[8px]" style={{ color: '#C9A49A' }}>✦</span>
 
               <motion.span
                 key={value}
@@ -122,13 +122,13 @@ export function CountdownOverlay({ onBack, inline = false }: CountdownOverlayPro
                 animate={{ y: 0, opacity: 1 }}
                 transition={{ duration: 0.3 }}
                 className="text-5xl font-bold tabular-nums"
-                style={{ color: '#896c4a', fontFamily: 'Georgia, serif' }}
+                style={{ color: '#b6a48c', fontFamily: 'Georgia, serif' }}
               >
                 {String(value).padStart(2, '0')}
               </motion.span>
               <span
                 className="text-[9px] tracking-[0.3em] uppercase mt-2 font-semibold"
-                style={{ color: '#C67F85', fontFamily: 'serif' }}
+                style={{ color: '#C9A49A', fontFamily: 'serif' }}
               >
                 {label}
               </span>
@@ -139,16 +139,16 @@ export function CountdownOverlay({ onBack, inline = false }: CountdownOverlayPro
         {/* Bottom note */}
         <p
           className="mt-10 text-center text-sm italic max-w-xs"
-          style={{ color: '#896c4a', fontFamily: 'Georgia, serif', opacity: 0.85 }}
+          style={{ color: '#b6a48c', fontFamily: 'Georgia, serif', opacity: 0.85 }}
         >
           &ldquo;Every second brings us closer to forever&rdquo;
         </p>
 
         {/* Floral decoration */}
         <div className="mt-8 flex items-center gap-4 w-40">
-          <div className="h-px flex-1" style={{ background: '#C67F85' }} />
-          <span style={{ color: '#C67F85' }}>✿</span>
-          <div className="h-px flex-1" style={{ background: '#C67F85' }} />
+          <div className="h-px flex-1" style={{ background: '#C9A49A' }} />
+          <span style={{ color: '#C9A49A' }}>✿</span>
+          <div className="h-px flex-1" style={{ background: '#C9A49A' }} />
         </div>
       </div>
     </motion.div>

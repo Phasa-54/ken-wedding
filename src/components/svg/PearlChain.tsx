@@ -5,7 +5,7 @@ export function PearlChain({
   width = 280,
   pearlCount = 18,
   pearlColor = "#FAF8F5",
-  stringColor = "#C67F85",
+  stringColor = "#C9A49A",
   className = "",
 }: {
   width?: number;

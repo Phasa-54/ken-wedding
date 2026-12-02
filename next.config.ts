@@ -7,11 +7,6 @@ const nextConfig: NextConfig = {
     'localhost',
     '127.0.0.1',
   ],
-  experimental: {
-    agentFeedback: true,
-  },
-  cacheComponents: true,
-  partialPrefetching: true,
   images: {
     unoptimized: true,
     remotePatterns: [

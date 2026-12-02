@@ -42,7 +42,7 @@ export function VinylPlayer({ isPlaying, onToggle }: VinylPlayerProps) {
               className="absolute inset-0 flex items-center justify-center"
             >
               <div className="w-4 h-4 bg-[#CCDECB] rounded-full flex items-center justify-center shadow">
-                <svg width="8" height="8" viewBox="0 0 8 8" fill="#896c4a">
+                <svg width="8" height="8" viewBox="0 0 8 8" fill="#b6a48c">
                   <polygon points="2,1 7,4 2,7" />
                 </svg>
               </div>
@@ -53,7 +53,7 @@ export function VinylPlayer({ isPlaying, onToggle }: VinylPlayerProps) {
       {/* Micro-label */}
       <span
         className="text-[9px] tracking-widest uppercase"
-        style={{ color: '#896c4a', fontFamily: 'serif' }}
+        style={{ color: '#b6a48c', fontFamily: 'serif' }}
       >
         {isPlaying ? 'Now Playing' : 'Tap to Play'}
       </span>

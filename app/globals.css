@@ -1,15 +1,15 @@
 @import "tailwindcss";
 
 :root {
-  --pink: #C67F85;
+  --pink: #C9A49A;
   --sage: #CCDECB;
-  --earth: #896c4a;
+  --earth: #b6a48c;
   --soft-white: #FAF8F5;
 }
 
 @theme inline {
   --color-background: #FAF8F5;
-  --color-foreground: #896c4a;
+  --color-foreground: #b6a48c;
 }
 
 * {
@@ -38,11 +38,11 @@ body {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(137, 108, 74, 0.35);
+  background: rgba(182, 164, 140, 0.35);
   border-radius: 2px;
 }
 
 ::selection {
-  background: rgba(198, 127, 133, 0.3);
-  color: #896c4a;
+  background: rgba(201, 164, 154, 0.3);
+  color: #b6a48c;
 }

@@ -70,7 +70,7 @@ function WeddingApp() {
       {/* The invitation — max 480px like a phone/stationery frame */}
       <div
         className="relative w-full max-w-[480px] min-h-screen overflow-hidden"
-        style={{ background: '#FAF8F5', boxShadow: '0 0 80px rgba(137, 108, 74, 0.25)' }}
+        style={{ background: '#FAF8F5', boxShadow: '0 0 80px rgba(182, 164, 140, 0.25)' }}
       >
         {/* Envelope cover — fixed overlay until opened */}
         <AnimatePresence>
@@ -138,7 +138,7 @@ export default function Page() {
         >
           <div
             className="w-4 h-4 rounded-full animate-pulse"
-            style={{ background: '#C67F85' }}
+            style={{ background: '#C9A49A' }}
           />
         </div>
       }
