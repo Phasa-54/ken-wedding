@@ -14,7 +14,7 @@ export const couple = {
   location: "Purbalingga, Indonesia",
   venueAddress: "Grecol RT. 05 / RW. 04, Kec. Kalimanah, Kab. Purbalingga, Jawa Tengah",
   googleMapsUrl:
-    "https://maps.google.com/",
+    "https://maps.app.goo.gl/jsTvoRHSx9C5cZMo9",
   ceremonyTime: "09:00",
   receptionTime: "13:30",
 };
@@ -29,7 +29,7 @@ export const schedule = [
 ];
 
 export const dressCode = {
-  label: "Black Tie Optional",
+  label: "",
   palette: [
     { name: "Dusty Pink", hex: "#C9A49A" },
     { name: "Sage Green", hex: "#b1b7a2" },
@@ -38,7 +38,7 @@ export const dressCode = {
 };
 
 export const storyVideo = {
-  src: "https://youtu.be/s3ibKhkoyMU", // Contoh: "/videos/our-story.mp4"
+  src: "https://youtu.be/GxldQ9eX2wo?si=DOIM9kJ-wBf2kTfo", // Contoh: "/videos/our-story.mp4"
   poster: "/images/download.jpg", // Opsional: "/images/video-cover.jpg"
   caption: "Our Story Film",
 };
@@ -46,39 +46,47 @@ export const storyVideo = {
 export const storyMilestones = [
   {
     id: 1,
-    year: "2019",
-    caption: "First met at a vineyard in Tuscany",
+    year: "20xx",
+    caption: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
     image:
-      "/images/pic3.png",
+      "/images/pic-1.png",
     tilt: -3,
   },
   {
     id: 2,
-    year: "2020",
-    caption: "Morning coffee became our favourite ritual",
+    year: "20xx",
+    caption: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
     image:
-      "/images/pic2.png",
+      "/images/pic-3.png",
     tilt: 2,
   },
   {
     id: 3,
-    year: "2022",
-    caption: 'Said "yes" under the stars in Positano',
+    year: "20xx",
+    caption: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
     image:
-      "/images/pic4.png",
+      "/images/pic-2.png",
     tilt: -2,
   },
   {
     id: 4,
-    year: "2028",
-    caption: "And now — forever begins at Lake Como",
+    year: "20xx",
+    caption: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
+    image:
+      "/images/pic-4.png",
+    tilt: 3,
+  },
+  {
+    id: 5,
+    year: "20xx",
+    caption: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
     image:
       "/images/pic1.png",
-    tilt: 3,
+    tilt: -1,
   },
 ];
 
-export const rsvpDeadline = "30 June 2028";
+export const rsvpDeadline = "Répondez S'il Vous Plaît";
 export const rsvpContact = "wedding@kenfaniandfirdaus.com";
 
 export const bankAccounts = [

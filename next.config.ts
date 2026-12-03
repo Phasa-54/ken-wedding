@@ -8,7 +8,7 @@ const nextConfig: NextConfig = {
     '127.0.0.1',
   ],
   images: {
-    unoptimized: true,
+    formats: ['image/avif', 'image/webp'],
     remotePatterns: [
       {
         protocol: 'https',

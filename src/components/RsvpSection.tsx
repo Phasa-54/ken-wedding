@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import Image from 'next/image';
 import { motion, AnimatePresence } from 'framer-motion';
 import { PearlChain } from './svg/PearlChain';
@@ -12,46 +12,129 @@ interface RsvpSectionProps {
   inline?: boolean;
 }
 
-function generateId() {
-  return Math.random().toString(36).slice(2) + Date.now().toString(36);
-}
-
 export function RsvpSection({ guestName, onBack, inline = false }: RsvpSectionProps) {
   const [name, setName] = useState(guestName !== 'Honored Guest' ? guestName : '');
   const [attending, setAttending] = useState<boolean | null>(null);
   const [guestCount, setGuestCount] = useState(1);
   const [wishes, setWishes] = useState('');
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [submitted, setSubmitted] = useState(false);
-  const [entries, setEntries] = useState<RsvpEntry[]>(() => {
-    if (typeof window === 'undefined') return [];
-    try {
-      const stored = localStorage.getItem('wedding-rsvp-entries');
-      return stored ? (JSON.parse(stored) as RsvpEntry[]) : [];
-    } catch {
-      return [];
-    }
-  });
+  const [entries, setEntries] = useState<RsvpEntry[]>([]);
+  const [isLoadingEntries, setIsLoadingEntries] = useState(true);
   const [showGuestbook, setShowGuestbook] = useState(false);
 
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!name.trim() || attending === null) return;
-
-    const entry: RsvpEntry = {
-      id: generateId(),
-      guestName: name.trim(),
-      attending,
-      guestCount,
-      wishes: wishes.trim(),
-      submittedAt: new Date().toISOString(),
-    };
-
-    const updated = [entry, ...entries];
-    setEntries(updated);
+  const fetchEntries = useCallback(async () => {
     try {
-      localStorage.setItem('wedding-rsvp-entries', JSON.stringify(updated));
-    } catch {}
-    setSubmitted(true);
+      const res = await fetch('/api/rsvp', { cache: 'no-store' });
+      const rawText = await res.text();
+      const parsed = JSON.parse(rawText) as {
+        status?: string;
+        data?: RsvpEntry[];
+      };
+      if (res.ok && parsed.status === 'success' && Array.isArray(parsed.data)) {
+        setEntries(parsed.data);
+      }
+    } catch {
+      // Silently ignore background fetch errors for guestbook feed
+    } finally {
+      setIsLoadingEntries(false);
+    }
+  }, []);
+
+  useEffect(() => {
+    let cancelled = false;
+
+    fetch('/api/rsvp', { cache: 'no-store' })
+      .then((res) => res.text().then((rawText) => ({ ok: res.ok, rawText })))
+      .then(({ ok, rawText }) => {
+        if (cancelled) return;
+        const parsed = JSON.parse(rawText) as {
+          status?: string;
+          data?: RsvpEntry[];
+        };
+        if (ok && parsed.status === 'success' && Array.isArray(parsed.data)) {
+          setEntries(parsed.data);
+        }
+      })
+      .catch(() => {
+        // Silently ignore background fetch errors for guestbook feed
+      })
+      .finally(() => {
+        if (!cancelled) setIsLoadingEntries(false);
+      });
+
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  useEffect(() => {
+    if (!submitted) return;
+    const timer = setTimeout(() => {
+      setSubmitted(false);
+      setName(guestName !== 'Honored Guest' ? guestName : '');
+      setAttending(null);
+      setGuestCount(1);
+      setWishes('');
+      setErrorMsg(null);
+    }, 7000);
+
+    return () => clearTimeout(timer);
+  }, [submitted, guestName]);
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!name.trim() || attending === null || isSubmitting) return;
+
+    setIsSubmitting(true);
+    setErrorMsg(null);
+
+    try {
+      const res = await fetch('/api/rsvp', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          name: name.trim(),
+          attending: attending ? 'Hadir' : 'Tidak Hadir',
+          guests: attending ? guestCount : '-',
+          wishes: wishes.trim() || '-',
+        }),
+      });
+
+      const rawText = await res.text();
+      let data: { status?: string; message?: string } = {};
+      try {
+        data = JSON.parse(rawText) as { status?: string; message?: string };
+      } catch {
+        throw new Error(
+          'Server sedang sibuk atau koneksi terputus. Silakan coba kirim ulang beberapa detik lagi.'
+        );
+      }
+
+      if (!res.ok || data.status === 'error') {
+        throw new Error(data.message || 'Gagal mengirim RSVP. Silakan coba lagi.');
+      }
+
+      const newEntry: RsvpEntry = {
+        id: `temp-${Date.now()}`,
+        guestName: name.trim(),
+        attending,
+        guestCount: attending ? guestCount : 0,
+        wishes: wishes.trim(),
+        submittedAt: new Date().toISOString(),
+      };
+
+      setEntries((prev) => [newEntry, ...prev]);
+      setSubmitted(true);
+      fetchEntries();
+    } catch (err) {
+      setErrorMsg(
+        err instanceof Error ? err.message : 'Gagal mengirim RSVP. Silakan coba lagi.'
+      );
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
@@ -118,7 +201,7 @@ export function RsvpSection({ guestName, onBack, inline = false }: RsvpSectionPr
             RSVP
           </h2>
           <p className="text-[10px] tracking-widest mt-1" style={{ color: '#b6a48c', fontFamily: 'serif', opacity: 0.7 }}>
-            By {rsvpDeadline}
+            {rsvpDeadline}
           </p>
         </div>
 
@@ -250,9 +333,24 @@ export function RsvpSection({ guestName, onBack, inline = false }: RsvpSectionPr
                 />
               </div>
 
+              {errorMsg && (
+                <p
+                  className="text-xs text-center py-2 px-3 rounded-[2px]"
+                  style={{
+                    background: 'rgba(201, 164, 154, 0.2)',
+                    border: '1px solid #C9A49A',
+                    color: '#554B39',
+                    fontFamily: 'serif',
+                  }}
+                >
+                  {errorMsg}
+                </p>
+              )}
+
               <button
                 type="submit"
-                className="py-4 text-[11px] tracking-[0.3em] uppercase transition-all hover:opacity-90 cursor-pointer"
+                disabled={isSubmitting || attending === null}
+                className="py-4 text-[11px] tracking-[0.3em] uppercase transition-all hover:opacity-90 disabled:opacity-60 cursor-pointer disabled:cursor-not-allowed"
                 style={{
                   background: '#C9A49A',
                   color: '#FAF8F5',
@@ -260,7 +358,7 @@ export function RsvpSection({ guestName, onBack, inline = false }: RsvpSectionPr
                   letterSpacing: '0.3em',
                 }}
               >
-                Send My RSVP ✦
+                {isSubmitting ? 'Sending RSVP...' : 'Send My RSVP ✦'}
               </button>
 
               {/* 2 lines of bank account numbers below Send RSVP button */}
@@ -308,66 +406,77 @@ export function RsvpSection({ guestName, onBack, inline = false }: RsvpSectionPr
           )}
         </AnimatePresence>
 
-        {/* Guestbook Feed */}
-        {entries.length > 0 && (
+        {/* Guestbook Feed (from Google Sheet) */}
+        {(isLoadingEntries || entries.length > 0) && (
           <div className="mt-10">
             <PearlChain width={280} className="mx-auto mb-6" />
 
-            <button
-              onClick={() => setShowGuestbook(!showGuestbook)}
-              className="w-full text-center text-[10px] tracking-widest uppercase py-3 transition-opacity hover:opacity-70 cursor-pointer"
-              style={{ color: '#b6a48c', fontFamily: 'serif' }}
-            >
-              {showGuestbook ? '▲ Hide' : '▼ Show'} Guestbook Wishes ({entries.length})
-            </button>
-
-            <AnimatePresence>
-              {showGuestbook && (
-                <motion.div
-                  initial={{ opacity: 0, height: 0 }}
-                  animate={{ opacity: 1, height: 'auto' }}
-                  exit={{ opacity: 0, height: 0 }}
-                  className="flex flex-col gap-4 mt-4"
+            {isLoadingEntries ? (
+              <p
+                className="text-center text-[10px] tracking-widest uppercase py-3 opacity-70"
+                style={{ color: '#b6a48c', fontFamily: 'serif' }}
+              >
+                Loading Guestbook Wishes...
+              </p>
+            ) : (
+              <>
+                <button
+                  onClick={() => setShowGuestbook(!showGuestbook)}
+                  className="w-full text-center text-[10px] tracking-widest uppercase py-3 transition-opacity hover:opacity-70 cursor-pointer"
+                  style={{ color: '#b6a48c', fontFamily: 'serif' }}
                 >
-                  {entries.map((entry, i) => (
+                  {showGuestbook ? '▲ Hide' : '▼ Show'} Guestbook Wishes ({entries.length})
+                </button>
+
+                <AnimatePresence>
+                  {showGuestbook && (
                     <motion.div
-                      key={entry.id}
-                      initial={{ opacity: 0, x: -20 }}
-                      animate={{ opacity: 1, x: 0 }}
-                      transition={{ delay: i * 0.08 }}
-                      className="p-4 relative"
-                      style={{
-                        background: i % 2 === 0 ? 'rgba(204, 222, 203, 0.45)' : 'rgba(201, 164, 154, 0.14)',
-                        borderLeft: `2px solid ${i % 2 === 0 ? '#b6a48c' : '#C9A49A'}`,
-                      }}
+                      initial={{ opacity: 0, height: 0 }}
+                      animate={{ opacity: 1, height: 'auto' }}
+                      exit={{ opacity: 0, height: 0 }}
+                      className="flex flex-col gap-4 mt-4"
                     >
-                      <div className="flex justify-between items-start mb-2">
-                        <span
-                          className="text-xs font-semibold italic"
-                          style={{ color: '#b6a48c', fontFamily: 'Georgia, serif' }}
+                      {entries.map((entry, i) => (
+                        <motion.div
+                          key={entry.id}
+                          initial={{ opacity: 0, x: -20 }}
+                          animate={{ opacity: 1, x: 0 }}
+                          transition={{ delay: Math.min(i * 0.05, 0.4) }}
+                          className="p-4 relative"
+                          style={{
+                            background: i % 2 === 0 ? 'rgba(204, 222, 203, 0.45)' : 'rgba(201, 164, 154, 0.14)',
+                            borderLeft: `2px solid ${i % 2 === 0 ? '#b6a48c' : '#C9A49A'}`,
+                          }}
                         >
-                          {entry.guestName}
-                        </span>
-                        <span
-                          className="text-[9px] opacity-65"
-                          style={{ color: '#b6a48c', fontFamily: 'serif' }}
-                        >
-                          {entry.attending ? `✓ ${entry.guestCount}` : '✗'}
-                        </span>
-                      </div>
-                      {entry.wishes && (
-                        <p
-                          className="text-xs italic opacity-85 leading-relaxed"
-                          style={{ color: '#b6a48c', fontFamily: 'Georgia, serif' }}
-                        >
-                          &ldquo;{entry.wishes}&rdquo;
-                        </p>
-                      )}
+                          <div className="flex justify-between items-start mb-2">
+                            <span
+                              className="text-xs font-semibold italic"
+                              style={{ color: '#554B39', fontFamily: 'Georgia, serif' }}
+                            >
+                              {entry.guestName}
+                            </span>
+                            <span
+                              className="text-[9px] opacity-75"
+                              style={{ color: '#6E624B', fontFamily: 'serif' }}
+                            >
+                              {entry.attending ? `✓ ${entry.guestCount}` : '✗'}
+                            </span>
+                          </div>
+                          {entry.wishes && (
+                            <p
+                              className="text-xs italic leading-relaxed"
+                              style={{ color: '#6E624B', fontFamily: 'Georgia, serif' }}
+                            >
+                              &ldquo;{entry.wishes}&rdquo;
+                            </p>
+                          )}
+                        </motion.div>
+                      ))}
                     </motion.div>
-                  ))}
-                </motion.div>
-              )}
-            </AnimatePresence>
+                  )}
+                </AnimatePresence>
+              </>
+            )}
           </div>
         )}
       </div>

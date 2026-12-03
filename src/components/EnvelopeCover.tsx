@@ -174,7 +174,7 @@ export function EnvelopeCover({ guestName, onStartOpen, onOpen }: EnvelopeCoverP
                       className="text-[9px] tracking-[0.26em] uppercase"
                       style={{ color: '#CCDECB', fontFamily: 'var(--font-serif)' }}
                     >
-                      Specially for
+                      Kepada
                     </p>
                     <p
                       className="text-sm italic mt-0.5"

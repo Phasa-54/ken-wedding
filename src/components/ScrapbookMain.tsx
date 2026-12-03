@@ -3,7 +3,7 @@
 import { useRef } from 'react';
 import { motion } from 'framer-motion';
 import Image from 'next/image';
-import { MapPin, Clock, ChevronRight, Calendar } from 'lucide-react';
+import { MapPin, Clock, Calendar } from 'lucide-react';
 import { ScallopedCardOutline } from './svg/ScallopedCard';
 import { PearlChain } from './svg/PearlChain';
 import { WaxSeal } from './svg/WaxSeal';
@@ -11,17 +11,20 @@ import { CountdownOverlay } from './CountdownOverlay';
 import { RsvpSection } from './RsvpSection';
 import {
   couple,
-  schedule,
   dressCode,
   storyVideo,
   storyMilestones,
 } from '@/data/weddingData';
 
-type SectionView = 'main' | 'countdown' | 'details' | 'story' | 'rsvp';
-
 interface ScrapbookMainProps {
   guestName: string;
-  onNavigate: (section: SectionView) => void;
+}
+
+function getYouTubeEmbedUrl(url: string): string | null {
+  const match = url.match(
+    /(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/
+  );
+  return match ? `https://www.youtube.com/embed/${match[1]}` : null;
 }
 
 function PolaroidCard({
@@ -85,71 +88,9 @@ function PolaroidCard({
   );
 }
 
-function CutoutNav({
-  label,
-  sublabel,
-  color,
-  textColor,
-  accentColor,
-  tapeColor,
-  onClick,
-  emoji,
-}: {
-  label: string;
-  sublabel: string;
-  color: string;
-  textColor: string;
-  accentColor: string;
-  tapeColor: string;
-  onClick: () => void;
-  emoji: string;
-}) {
-  return (
-    <motion.button
-      onClick={onClick}
-      whileHover={{ scale: 1.02, rotate: 0.5 }}
-      whileTap={{ scale: 0.97 }}
-      className="w-full relative flex items-center justify-between p-5 overflow-hidden cursor-pointer"
-      style={{
-        background: color,
-        boxShadow: '2px 4px 16px rgba(182, 164, 140, 0.16)',
-      }}
-    >
-      {/* Tape decoration */}
-      <div
-        className="absolute -top-1 left-1/2 -translate-x-1/2 w-12 h-4 opacity-75"
-        style={{ background: tapeColor, transform: 'translateX(-50%) rotate(-1deg)' }}
-      />
-
-      <div className="flex flex-col items-start gap-1">
-        <span
-          className="text-[9px] tracking-[0.3em] uppercase"
-          style={{ color: accentColor, fontFamily: 'serif', opacity: 0.85 }}
-        >
-          {sublabel}
-        </span>
-        <span
-          className="text-lg italic"
-          style={{ color: textColor, fontFamily: 'Georgia, serif' }}
-        >
-          {label}
-        </span>
-      </div>
-      <div className="flex items-center gap-3">
-        <span className="text-2xl">{emoji}</span>
-        <ChevronRight size={16} color={accentColor} opacity={0.8} />
-      </div>
-
-      <div
-        className="absolute bottom-0 left-0 right-0 h-0.5"
-        style={{ background: `linear-gradient(90deg, transparent, ${accentColor}, transparent)`, opacity: 0.35 }}
-      />
-    </motion.button>
-  );
-}
-
-export function ScrapbookMain({ guestName, onNavigate }: ScrapbookMainProps) {
+export function ScrapbookMain({ guestName }: ScrapbookMainProps) {
   const containerRef = useRef<HTMLDivElement>(null);
+  const youtubeEmbedUrl = storyVideo.src ? getYouTubeEmbedUrl(storyVideo.src) : null;
 
   return (
     <div
@@ -313,67 +254,9 @@ export function ScrapbookMain({ guestName, onNavigate }: ScrapbookMainProps) {
       </section>
 
       {/* ══════════════════════════════════════
-          NAVIGATION CUTOUTS
-      ══════════════════════════════════════ */}
-      <section className="px-6 pt-10 pb-8 flex flex-col gap-4 relative z-10">
-        <motion.p
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          viewport={{ once: true }}
-          className="text-center text-[9px] tracking-[0.4em] uppercase mb-2"
-          style={{ color: '#b6a48c', fontFamily: 'serif' }}
-        >
-          Explore Our Stationery
-        </motion.p>
-
-        {[
-          {
-            label: 'The Details',
-            sublabel: 'Ceremony & Reception',
-            color: '#C9A49A',
-            textColor: '#FAF8F5',
-            accentColor: '#FAF8F5',
-            tapeColor: '#CCDECB',
-            emoji: '🗺️',
-            section: 'details' as SectionView,
-          },
-          {
-            label: 'Our Story',
-            sublabel: 'A Love Through the Years',
-            color: '#b6a48c',
-            textColor: '#FAF8F5',
-            accentColor: '#CCDECB',
-            tapeColor: '#C9A49A',
-            emoji: '📸',
-            section: 'story' as SectionView,
-          },
-        ].map(({ label, sublabel, color, textColor, accentColor, tapeColor, emoji, section }, i) => (
-          <motion.div
-            key={section}
-            initial={{ opacity: 0, x: -30 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            transition={{ delay: i * 0.1, duration: 0.5 }}
-            viewport={{ once: true, margin: '-20px' }}
-          >
-            <CutoutNav
-              label={label}
-              sublabel={sublabel}
-              color={color}
-              textColor={textColor}
-              accentColor={accentColor}
-              tapeColor={tapeColor}
-              emoji={emoji}
-              onClick={() => onNavigate(section)}
-            />
-          </motion.div>
-        ))}
-      </section>
-
-      {/* ══════════════════════════════════════
-          DETAILS PREVIEW (inline)
+          SAVE THE DATE + VENUE + DRESS CODE
       ══════════════════════════════════════ */}
       <section className="px-6 py-10 relative z-10">
-        <PearlChain width={280} className="mx-auto mb-8" />
         <PearlChain width={280} className="mx-auto mb-5" />
 
         {/* Horizontal watercolor floral crown */}
@@ -450,7 +333,7 @@ export function ScrapbookMain({ guestName, onNavigate }: ScrapbookMainProps) {
                 className="text-[12px] font-semibold leading-snug mb-1.5"
                 style={{ color: '#554B39', fontFamily: 'Georgia, serif' }}
               >
-                Ken Zahidah
+                Ken Zahidah Fani&apos;Immahiya
               </p>
               <p
                 className="text-[10px] leading-relaxed"
@@ -596,57 +479,202 @@ export function ScrapbookMain({ guestName, onNavigate }: ScrapbookMainProps) {
           </div>
 
           {/* Venue Address Footer */}
-          <div className="text-center pt-1">
-            <p
-              className="text-xs font-semibold"
-              style={{ color: '#554B39', fontFamily: 'Georgia, serif' }}
-            >
-              Kediaman Mempelai Wanita
+
+
+          {/* Venue Card */}
+          <div
+            className="p-6 relative mt-2"
+            style={{ background: '#CCDECB', border: '1px solid rgba(182, 164, 140, 0.25)' }}
+          >
+            <ScallopedCardOutline color="#FAF8F5" />
+            <div className="relative z-10 flex flex-col gap-3 text-center">
+              <p className="text-[9px] tracking-widest uppercase" style={{ color: '#554B39', fontFamily: 'serif' }}>
+                Venue
+              </p>
+              <p className="text-lg italic" style={{ color: '#554B39', fontFamily: 'Georgia, serif' }}>
+                {couple.venue}
+              </p>
+              <p className="text-xs leading-relaxed" style={{ color: '#6E624B', fontFamily: 'serif' }}>
+                {couple.venueAddress}
+              </p>
+              <a
+                href={couple.googleMapsUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-full flex items-center justify-center gap-2 text-[10px] tracking-wider uppercase py-2.5 px-4 mt-2"
+                style={{ background: '#C9A49A', color: '#FAF8F5', fontFamily: 'serif' }}
+              >
+                <MapPin size={10} />
+                Open in Maps
+              </a>
+            </div> 
+          </div>
+
+          {/* Dress Code */}
+          <div className="pt-2 text-center flex flex-col items-center">
+            <p className="text-[9px] tracking-widest uppercase mb-2" style={{ color: '#b6a48c', fontFamily: 'serif' }}>
+              Dress Code
             </p>
-            <p
-              className="text-[11px] mt-0.5"
-              style={{ color: '#6E624B', fontFamily: 'serif' }}
-            >
-              Grecol RT. 05 / RW. 04 Kalimanah Purbalingga
+            <p className="text-sm italic mb-4" style={{ color: '#C9A49A', fontFamily: 'Georgia, serif' }}>
+              {dressCode.label}
             </p>
+            <div className="flex flex-wrap justify-center gap-3">
+              {dressCode.palette.map((swatch) => (
+                <div key={swatch.name} className="flex flex-col items-center gap-1.5">
+                  <div
+                    className="w-10 h-10 rounded-full"
+                    style={{
+                      background: swatch.hex,
+                      border: '1px solid rgba(182, 164, 140, 0.2)',
+                      boxShadow: '0 2px 6px rgba(182, 164, 140, 0.14)',
+                    }}
+                  />
+                  <span className="text-[8px] text-center leading-tight" style={{ color: '#b6a48c', fontFamily: 'serif', maxWidth: 44 }}>
+                    {swatch.name}
+                  </span>
+                </div>
+              ))}
+            </div>
           </div>
         </motion.div>
       </section>
 
       {/* ══════════════════════════════════════
-          STORY POLAROID PREVIEW
+          OUR STORY (inline: video, 4 photos, quote)
       ══════════════════════════════════════ */}
       <section className="px-6 py-10 relative z-10 overflow-hidden">
-        <PearlChain width={280} className="mx-auto mb-8" />
+        <PearlChain width={280} className="mx-auto mb-6" />
 
-        <p
-          className="text-center text-[9px] tracking-[0.4em] uppercase mb-8"
-          style={{ color: '#b6a48c', fontFamily: 'serif' }}
-        >
-          A Few Favourite Moments
-        </p>
-
-        <div className="grid grid-cols-2 gap-6">
-          {storyMilestones.slice(0, 2).map((milestone, i) => (
-            <PolaroidCard
-              key={milestone.id}
-              image={milestone.image}
-              caption={milestone.caption}
-              year={milestone.year}
-              tilt={milestone.tilt}
-              delay={i * 0.15}
-            />
-          ))}
+        <div className="text-center mb-6">
+          <Image
+            src="/images/ornaments/peony%201.png"
+            alt=""
+            aria-hidden="true"
+            width={130}
+            height={130}
+            className="w-24 h-auto mx-auto mb-2 pointer-events-none select-none opacity-90"
+            style={{ filter: 'drop-shadow(0 4px 10px rgba(182, 164, 140, 0.15))' }}
+          />
+          <p
+            className="text-[9px] tracking-[0.4em] uppercase mb-1.5"
+            style={{ color: '#b6a48c', fontFamily: 'serif' }}
+          >
+            A Love Story
+          </p>
+          <h2
+            className="text-3xl italic"
+            style={{ color: '#C9A49A', fontFamily: 'Georgia, serif' }}
+          >
+            Our Story
+          </h2>
         </div>
 
-        <div className="mt-6 text-center">
-          <button
-            onClick={() => onNavigate('story')}
-            className="text-[10px] tracking-widest uppercase hover:opacity-70 transition-opacity cursor-pointer"
-            style={{ color: '#C9A49A', fontFamily: 'serif' }}
+        {/* Video placeholder / player at the top before polaroid photos */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.6 }}
+          className="p-2.5 rounded-[2px] mb-8"
+          style={{
+            background: '#FAF8F5',
+            border: '1px solid rgba(182, 164, 140, 0.22)',
+            boxShadow: '2px 4px 20px rgba(182, 164, 140, 0.18)',
+          }}
+        >
+          <div
+            className="relative w-full aspect-video overflow-hidden flex flex-col items-center justify-center"
+            style={{ background: '#CCDECB' }}
           >
-            See Our Full Story →
-          </button>
+            {youtubeEmbedUrl ? (
+              <iframe
+                src={youtubeEmbedUrl}
+                title={storyVideo.caption}
+                className="w-full h-full border-0"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowFullScreen
+              />
+            ) : storyVideo.src ? (
+              <video
+                src={storyVideo.src}
+                poster={storyVideo.poster || undefined}
+                controls
+                playsInline
+                className="w-full h-full object-cover"
+              />
+            ) : (
+              <div className="flex flex-col items-center justify-center gap-2 px-4 text-center">
+                <div
+                  className="w-12 h-12 rounded-full flex items-center justify-center"
+                  style={{
+                    background: '#C9A49A',
+                    boxShadow: '0 4px 12px rgba(182, 164, 140, 0.25)',
+                  }}
+                >
+                  <svg width="16" height="16" viewBox="0 0 16 16" fill="#FAF8F5">
+                    <polygon points="4,2 14,8 4,14" />
+                  </svg>
+                </div>
+                <p
+                  className="text-xs italic mt-1"
+                  style={{ color: '#554B39', fontFamily: 'Georgia, serif' }}
+                >
+                  {storyVideo.caption}
+                </p>
+                <p
+                  className="text-[9px] tracking-widest uppercase opacity-75"
+                  style={{ color: '#6E624B', fontFamily: 'serif' }}
+                >
+                  Video Placeholder · 16:9
+                </p>
+              </div>
+            )}
+          </div>
+        </motion.div>
+
+        {/* Polaroid photos (last odd photo centered at bottom) */}
+        <div className="grid grid-cols-2 gap-6">
+          {storyMilestones.map((milestone, i) => {
+            const isLastOdd =
+              storyMilestones.length % 2 === 1 && i === storyMilestones.length - 1;
+
+            if (isLastOdd) {
+              return (
+                <div key={milestone.id} className="col-span-2 flex justify-center">
+                  <div className="w-[calc(50%-0.75rem)]">
+                    <PolaroidCard
+                      image={milestone.image}
+                      caption={milestone.caption}
+                      year={milestone.year}
+                      tilt={milestone.tilt}
+                      delay={i * 0.12}
+                    />
+                  </div>
+                </div>
+              );
+            }
+
+            return (
+              <PolaroidCard
+                key={milestone.id}
+                image={milestone.image}
+                caption={milestone.caption}
+                year={milestone.year}
+                tilt={milestone.tilt}
+                delay={i * 0.12}
+              />
+            );
+          })}
+        </div>
+
+        {/* Story quote */}
+        <div className="text-center pt-8">
+          <p
+            className="text-sm italic leading-relaxed"
+            style={{ color: '#b6a48c', fontFamily: 'Georgia, serif', opacity: 0.9 }}
+          >
+            Every story has a beginning. Ours started with a smile, grew through daily rituals, blossomed with a promise, and now leads us here — to forever.
+          </p>
         </div>
       </section>
 
@@ -762,262 +790,5 @@ export function ScrapbookMain({ guestName, onNavigate }: ScrapbookMainProps) {
         <RsvpSection guestName={guestName} inline />
       </section>
     </div>
-  );
-}
-
-// ══════════════════════════════════════
-// Details full view
-// ══════════════════════════════════════
-interface DetailsViewProps {
-  onBack: () => void;
-}
-
-export function DetailsView({ onBack }: DetailsViewProps) {
-  return (
-    <motion.div
-      initial={{ opacity: 0, y: 40 }}
-      animate={{ opacity: 1, y: 0 }}
-      exit={{ opacity: 0, y: 40 }}
-      transition={{ duration: 0.5 }}
-      className="min-h-screen"
-      style={{ background: '#FAF8F5' }}
-    >
-      <div className="p-6">
-        <button
-          onClick={onBack}
-          className="text-[11px] tracking-[0.25em] uppercase flex items-center gap-2 opacity-70 hover:opacity-100 transition-opacity mb-8 cursor-pointer"
-          style={{ color: '#b6a48c', fontFamily: 'serif' }}
-        >
-          ← Go Back
-        </button>
-
-        <div className="max-w-sm mx-auto flex flex-col gap-8">
-          <div className="text-center">
-            <Image
-              src="/images/ornaments/watercolor%20rose.png"
-              alt=""
-              aria-hidden="true"
-              width={200}
-              height={133}
-              className="w-44 h-auto mx-auto mb-2 pointer-events-none select-none opacity-95"
-              style={{ filter: 'drop-shadow(0 4px 10px rgba(182, 164, 140, 0.15))' }}
-            />
-            <p className="text-[9px] tracking-[0.4em] uppercase mb-2" style={{ color: '#b6a48c', fontFamily: 'serif' }}>The Wedding</p>
-            <h2 className="text-3xl italic" style={{ color: '#C9A49A', fontFamily: 'Georgia, serif' }}>Details</h2>
-          </div>
-
-          <PearlChain width={280} className="mx-auto" />
-
-          {/* Venue */}
-          <div className="p-6 relative" style={{ background: '#CCDECB', border: '1px solid rgba(182, 164, 140, 0.25)' }}>
-            <ScallopedCardOutline color="#FAF8F5" />
-            <div className="relative z-10 flex flex-col gap-3">
-              <p className="text-[9px] tracking-widest uppercase" style={{ color: '#b6a48c', fontFamily: 'serif' }}>Venue</p>
-              <p className="text-lg italic" style={{ color: '#b6a48c', fontFamily: 'Georgia, serif' }}>{couple.venue}</p>
-              <p className="text-xs opacity-85 leading-relaxed" style={{ color: '#b6a48c', fontFamily: 'serif' }}>{couple.venueAddress}</p>
-              <a
-                href={couple.googleMapsUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 text-[10px] tracking-wider uppercase py-2 px-4 mt-2 self-start"
-                style={{ background: '#C9A49A', color: '#FAF8F5', fontFamily: 'serif' }}
-              >
-                <MapPin size={10} />
-                Open in Maps
-              </a>
-            </div>
-          </div>
-
-          {/* Schedule */}
-          <div>
-            <p className="text-[9px] tracking-widest uppercase mb-4" style={{ color: '#b6a48c', fontFamily: 'serif' }}>Schedule</p>
-            <div className="flex flex-col">
-              {schedule.map((item, i) => (
-                <motion.div
-                  key={i}
-                  initial={{ opacity: 0, x: 20 }}
-                  whileInView={{ opacity: 1, x: 0 }}
-                  transition={{ delay: i * 0.08 }}
-                  viewport={{ once: true }}
-                  className="flex items-center gap-4 py-3"
-                  style={{ borderBottom: i < schedule.length - 1 ? '1px solid rgba(201, 164, 154, 0.25)' : 'none' }}
-                >
-                  <span className="text-[10px] tabular-nums w-12 shrink-0" style={{ color: '#C9A49A', fontFamily: 'serif' }}>{item.time}</span>
-                  <div className="w-1.5 h-1.5 rounded-full shrink-0" style={{ background: '#b6a48c' }} />
-                  <span className="text-xs" style={{ color: '#b6a48c', fontFamily: 'Georgia, serif' }}>{item.label}</span>
-                </motion.div>
-              ))}
-            </div>
-          </div>
-
-          {/* Dress Code */}
-          <div>
-            <p className="text-[9px] tracking-widest uppercase mb-2" style={{ color: '#b6a48c', fontFamily: 'serif' }}>Dress Code</p>
-            <p className="text-sm italic mb-4" style={{ color: '#C9A49A', fontFamily: 'Georgia, serif' }}>{dressCode.label}</p>
-            <div className="flex gap-3">
-              {dressCode.palette.map((swatch) => (
-                <div key={swatch.name} className="flex flex-col items-center gap-1.5">
-                  <div
-                    className="w-10 h-10 rounded-full"
-                    style={{
-                      background: swatch.hex,
-                      border: '1px solid rgba(182, 164, 140, 0.2)',
-                      boxShadow: '0 2px 6px rgba(182, 164, 140, 0.14)',
-                    }}
-                  />
-                  <span className="text-[8px] text-center leading-tight" style={{ color: '#b6a48c', fontFamily: 'serif', maxWidth: 44 }}>
-                    {swatch.name}
-                  </span>
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-      </div>
-    </motion.div>
-  );
-}
-
-// ══════════════════════════════════════
-// Story full view
-// ══════════════════════════════════════
-interface StoryViewProps {
-  onBack: () => void;
-}
-
-function getYouTubeEmbedUrl(url: string): string | null {
-  const match = url.match(
-    /(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/
-  );
-  return match ? `https://www.youtube.com/embed/${match[1]}` : null;
-}
-
-export function StoryView({ onBack }: StoryViewProps) {
-  const youtubeEmbedUrl = storyVideo.src ? getYouTubeEmbedUrl(storyVideo.src) : null;
-  return (
-    <motion.div
-      initial={{ opacity: 0, y: 40 }}
-      animate={{ opacity: 1, y: 0 }}
-      exit={{ opacity: 0, y: 40 }}
-      transition={{ duration: 0.5 }}
-      className="min-h-screen"
-      style={{ background: '#FAF8F5' }}
-    >
-      <div className="p-6">
-        <button
-          onClick={onBack}
-          className="text-[11px] tracking-[0.25em] uppercase flex items-center gap-2 opacity-70 hover:opacity-100 transition-opacity mb-8 cursor-pointer"
-          style={{ color: '#b6a48c', fontFamily: 'serif' }}
-        >
-          ← Go Back
-        </button>
-
-        <div className="max-w-sm mx-auto flex flex-col gap-8">
-          <div className="text-center">
-            <Image
-              src="/images/ornaments/peony%201.png"
-              alt=""
-              aria-hidden="true"
-              width={130}
-              height={130}
-              className="w-28 h-auto mx-auto mb-2 pointer-events-none select-none opacity-90"
-              style={{ filter: 'drop-shadow(0 4px 10px rgba(182, 164, 140, 0.15))' }}
-            />
-            <p className="text-[9px] tracking-[0.4em] uppercase mb-2" style={{ color: '#b6a48c', fontFamily: 'serif' }}>A Love Story</p>
-            <h2 className="text-3xl italic" style={{ color: '#C9A49A', fontFamily: 'Georgia, serif' }}>Our Story</h2>
-          </div>
-
-          <PearlChain width={280} className="mx-auto" />
-
-          {/* Video placeholder / player at the top before polaroid photos */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-            className="p-2.5 rounded-[2px]"
-            style={{
-              background: '#FAF8F5',
-              border: '1px solid rgba(182, 164, 140, 0.22)',
-              boxShadow: '2px 4px 20px rgba(182, 164, 140, 0.18)',
-            }}
-          >
-            <div
-              className="relative w-full aspect-video overflow-hidden flex flex-col items-center justify-center"
-              style={{ background: '#CCDECB' }}
-            >
-              {youtubeEmbedUrl ? (
-                <iframe
-                  src={youtubeEmbedUrl}
-                  title={storyVideo.caption}
-                  className="w-full h-full border-0"
-                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                  allowFullScreen
-                />
-              ) : storyVideo.src ? (
-                <video
-                  src={storyVideo.src}
-                  poster={storyVideo.poster || undefined}
-                  controls
-                  playsInline
-                  className="w-full h-full object-cover"
-                />
-              ) : (
-                <div className="flex flex-col items-center justify-center gap-2 px-4 text-center">
-                  <div
-                    className="w-12 h-12 rounded-full flex items-center justify-center"
-                    style={{
-                      background: '#C9A49A',
-                      boxShadow: '0 4px 12px rgba(182, 164, 140, 0.25)',
-                    }}
-                  >
-                    <svg width="16" height="16" viewBox="0 0 16 16" fill="#FAF8F5">
-                      <polygon points="4,2 14,8 4,14" />
-                    </svg>
-                  </div>
-                  <p
-                    className="text-xs italic mt-1"
-                    style={{ color: '#b6a48c', fontFamily: 'Georgia, serif' }}
-                  >
-                    {storyVideo.caption}
-                  </p>
-                  <p
-                    className="text-[9px] tracking-widest uppercase opacity-70"
-                    style={{ color: '#b6a48c', fontFamily: 'serif' }}
-                  >
-                    Video Placeholder · 16:9
-                  </p>
-                </div>
-              )}
-            </div>
-          </motion.div>
-
-          {/* Polaroid grid */}
-          <div className="grid grid-cols-2 gap-6">
-            {storyMilestones.map((milestone, i) => (
-              <PolaroidCard
-                key={milestone.id}
-                image={milestone.image}
-                caption={milestone.caption}
-                year={milestone.year}
-                tilt={milestone.tilt}
-                delay={i * 0.15}
-              />
-            ))}
-          </div>
-
-          {/* Story text */}
-          <div className="text-center py-6">
-            <PearlChain width={280} className="mx-auto mb-6" />
-            <p
-              className="text-sm italic leading-relaxed"
-              style={{ color: '#b6a48c', fontFamily: 'Georgia, serif', opacity: 0.85 }}
-            >
-              Every story has a beginning. Ours started with a smile, grew through daily rituals, blossomed with a promise, and now leads us here — to forever.
-            </p>
-          </div>
-        </div>
-      </div>
-    </motion.div>
   );
 }

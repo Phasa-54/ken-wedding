@@ -5,18 +5,13 @@ import { useSearchParams } from 'next/navigation';
 import { AnimatePresence } from 'framer-motion';
 import { EnvelopeCover } from '@/components/EnvelopeCover';
 import { VinylPlayer } from '@/components/VinylPlayer';
-import { ScrapbookMain, DetailsView, StoryView } from '@/components/ScrapbookMain';
-import { CountdownOverlay } from '@/components/CountdownOverlay';
-import { RsvpSection } from '@/components/RsvpSection';
-
-type SectionView = 'main' | 'countdown' | 'details' | 'story' | 'rsvp';
+import { ScrapbookMain } from '@/components/ScrapbookMain';
 
 function WeddingApp() {
   const searchParams = useSearchParams();
-  const guestName = searchParams.get('to') ?? 'Honored Guest';
+  const guestName = searchParams.get('to') ?? 'Tamu Terhormat';
 
   const [envelopeOpened, setEnvelopeOpened] = useState(false);
-  const [currentView, setCurrentView] = useState<SectionView>('main');
   const [isPlaying, setIsPlaying] = useState(false);
   const audioRef = useRef<HTMLAudioElement | null>(null);
 
@@ -88,38 +83,12 @@ function WeddingApp() {
           <VinylPlayer isPlaying={isPlaying} onToggle={handleToggleAudio} />
         )}
 
-        {/* Main content views */}
+        {/* Main content */}
         <AnimatePresence mode="wait">
-          {envelopeOpened && currentView === 'main' && (
+          {envelopeOpened && (
             <ScrapbookMain
               key="main"
               guestName={guestName}
-              onNavigate={setCurrentView}
-            />
-          )}
-          {envelopeOpened && currentView === 'countdown' && (
-            <CountdownOverlay
-              key="countdown"
-              onBack={() => setCurrentView('main')}
-            />
-          )}
-          {envelopeOpened && currentView === 'details' && (
-            <DetailsView
-              key="details"
-              onBack={() => setCurrentView('main')}
-            />
-          )}
-          {envelopeOpened && currentView === 'story' && (
-            <StoryView
-              key="story"
-              onBack={() => setCurrentView('main')}
-            />
-          )}
-          {envelopeOpened && currentView === 'rsvp' && (
-            <RsvpSection
-              key="rsvp"
-              guestName={guestName}
-              onBack={() => setCurrentView('main')}
             />
           )}
         </AnimatePresence>
