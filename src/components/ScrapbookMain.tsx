@@ -1,6 +1,5 @@
 'use client';
 
-import { useRef } from 'react';
 import { motion } from 'framer-motion';
 import Image from 'next/image';
 import { MapPin, Clock, Calendar } from 'lucide-react';
@@ -29,14 +28,10 @@ function getYouTubeEmbedUrl(url: string): string | null {
 
 function PolaroidCard({
   image,
-  caption,
-  year,
   tilt,
   delay = 0,
 }: {
   image: string;
-  caption: string;
-  year: string;
   tilt: number;
   delay?: number;
 }) {
@@ -58,7 +53,7 @@ function PolaroidCard({
       <div className="relative w-full" style={{ aspectRatio: '4/5' }}>
         <Image
           src={image}
-          alt={caption}
+          alt={''}
           fill
           className="object-cover"
           sizes="(max-width: 480px) 160px, 180px"
@@ -70,32 +65,16 @@ function PolaroidCard({
           }}
         />
       </div>
-      <div className="mt-2 text-center">
-        <p
-          className="text-[8px] tracking-widest uppercase mb-1"
-          style={{ color: '#C9A49A', fontFamily: 'serif' }}
-        >
-          {year}
-        </p>
-        <p
-          className="text-[11px] italic leading-tight"
-          style={{ color: '#b6a48c', fontFamily: 'Georgia, serif' }}
-        >
-          {caption}
-        </p>
-      </div>
     </motion.div>
   );
 }
 
 export function ScrapbookMain({ guestName }: ScrapbookMainProps) {
-  const containerRef = useRef<HTMLDivElement>(null);
   const youtubeEmbedUrl = storyVideo.src ? getYouTubeEmbedUrl(storyVideo.src) : null;
 
   return (
     <div
-      ref={containerRef}
-      className="h-screen overflow-y-auto overflow-x-hidden"
+      className="min-h-screen overflow-x-hidden"
       style={{ background: '#FAF8F5' }}
     >
       {/* Paper grain background */}
@@ -596,12 +575,15 @@ export function ScrapbookMain({ guestName }: ScrapbookMainProps) {
               />
             ) : storyVideo.src ? (
               <video
-                src={storyVideo.src}
                 poster={storyVideo.poster || undefined}
                 controls
                 playsInline
+                preload="metadata"
+                controlsList="nodownload"
                 className="w-full h-full object-cover"
-              />
+              >
+                <source src={storyVideo.src} type="video/mp4" />
+              </video>
             ) : (
               <div className="flex flex-col items-center justify-center gap-2 px-4 text-center">
                 <div
@@ -644,8 +626,6 @@ export function ScrapbookMain({ guestName }: ScrapbookMainProps) {
                   <div className="w-[calc(50%-0.75rem)]">
                     <PolaroidCard
                       image={milestone.image}
-                      caption={milestone.caption}
-                      year={milestone.year}
                       tilt={milestone.tilt}
                       delay={i * 0.12}
                     />
@@ -658,23 +638,11 @@ export function ScrapbookMain({ guestName }: ScrapbookMainProps) {
               <PolaroidCard
                 key={milestone.id}
                 image={milestone.image}
-                caption={milestone.caption}
-                year={milestone.year}
                 tilt={milestone.tilt}
                 delay={i * 0.12}
               />
             );
           })}
-        </div>
-
-        {/* Story quote */}
-        <div className="text-center pt-8">
-          <p
-            className="text-sm italic leading-relaxed"
-            style={{ color: '#b6a48c', fontFamily: 'Georgia, serif', opacity: 0.9 }}
-          >
-            Every story has a beginning. Ours started with a smile, grew through daily rituals, blossomed with a promise, and now leads us here — to forever.
-          </p>
         </div>
       </section>
 

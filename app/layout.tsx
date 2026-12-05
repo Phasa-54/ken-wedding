@@ -4,10 +4,10 @@ import './globals.css';
 export const metadata: Metadata = {
   title: 'Ken Fani & Firdaus — Wedding Invitation',
   description:
-    'You are warmly invited to celebrate the marriage of Ken Fani and Firdaus at Keraton Ngayogyakarta Hadiningrat, Yogyakarta on 21 · 12 · 26.',
+    'You are warmly invited to celebrate the marriage of Ken Fani and Firdaus at Purbalingga, Indonesia on 21 · 12 · 26.',
   openGraph: {
     title: 'Ken Fani & Firdaus — Wedding Invitation',
-    description: 'Keraton Ngayogyakarta Hadiningrat, Yogyakarta · 21 · 12 · 26',
+    description: 'Purbalingga, Indonesia · 21 · 12 · 26',
     type: 'website',
   },
 };

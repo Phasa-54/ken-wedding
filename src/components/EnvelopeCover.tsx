@@ -54,6 +54,7 @@ export function EnvelopeCover({ guestName, onStartOpen, onOpen }: EnvelopeCoverP
               aria-hidden="true"
               width={140}
               height={140}
+              loading="eager"
               className="absolute -top-14 -left-10 w-28 h-auto pointer-events-none select-none opacity-80 -rotate-12"
               style={{ filter: 'drop-shadow(0 6px 12px rgba(85, 75, 57, 0.14))' }}
             />
@@ -63,6 +64,7 @@ export function EnvelopeCover({ guestName, onStartOpen, onOpen }: EnvelopeCoverP
               aria-hidden="true"
               width={120}
               height={120}
+              loading="eager"
               className="absolute bottom-12 -right-9 w-28 h-auto pointer-events-none select-none opacity-90"
               style={{ filter: 'drop-shadow(0 6px 12px rgba(85, 75, 57, 0.18))' }}
             />

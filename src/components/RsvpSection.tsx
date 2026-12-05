@@ -12,8 +12,16 @@ interface RsvpSectionProps {
   inline?: boolean;
 }
 
+function getInitialGuestName(guestName: string): string {
+  const normalized = guestName.trim().toLowerCase();
+  if (!normalized || normalized === 'honored guest' || normalized === 'tamu terhormat') {
+    return '';
+  }
+  return guestName;
+}
+
 export function RsvpSection({ guestName, onBack, inline = false }: RsvpSectionProps) {
-  const [name, setName] = useState(guestName !== 'Honored Guest' ? guestName : '');
+  const [name, setName] = useState(() => getInitialGuestName(guestName));
   const [attending, setAttending] = useState<boolean | null>(null);
   const [guestCount, setGuestCount] = useState(1);
   const [wishes, setWishes] = useState('');
@@ -73,7 +81,7 @@ export function RsvpSection({ guestName, onBack, inline = false }: RsvpSectionPr
     if (!submitted) return;
     const timer = setTimeout(() => {
       setSubmitted(false);
-      setName(guestName !== 'Honored Guest' ? guestName : '');
+      setName(getInitialGuestName(guestName));
       setAttending(null);
       setGuestCount(1);
       setWishes('');

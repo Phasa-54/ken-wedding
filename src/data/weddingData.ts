@@ -38,50 +38,42 @@ export const dressCode = {
 };
 
 export const storyVideo = {
-  src: "https://youtu.be/GxldQ9eX2wo?si=DOIM9kJ-wBf2kTfo", // Contoh: "/videos/our-story.mp4"
-  poster: "/images/download.jpg", // Opsional: "/images/video-cover.jpg"
+  // Isi dengan URL publik Cloudflare R2 (mis. "https://pub-xxxx.r2.dev/our-story.mp4")
+  // atau set NEXT_PUBLIC_STORY_VIDEO_URL di .env.local / Vercel Environment Variables
+  src: "https://r2.phasapps.web.id/videos/ken-wedding.mp4",
+  poster: "", // Opsional: "/images/video-cover.jpg"
   caption: "Our Story Film",
 };
 
 export const storyMilestones = [
   {
     id: 1,
-    year: "20xx",
-    caption: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
     image:
-      "/images/pic-1.png",
+      "/images/ijo1.png",
     tilt: -3,
   },
   {
     id: 2,
-    year: "20xx",
-    caption: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
     image:
-      "/images/pic-3.png",
+      "/images/ijo2.png",
     tilt: 2,
   },
   {
     id: 3,
-    year: "20xx",
-    caption: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
     image:
-      "/images/pic-2.png",
+      "/images/ijo3.png",
     tilt: -2,
   },
   {
     id: 4,
-    year: "20xx",
-    caption: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
     image:
-      "/images/pic-4.png",
+      "/images/ijo4.png",
     tilt: 3,
   },
   {
     id: 5,
-    year: "20xx",
-    caption: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.",
     image:
-      "/images/pic1.png",
+      "/images/ijo5.png",
     tilt: -1,
   },
 ];
@@ -90,8 +82,9 @@ export const rsvpDeadline = "Répondez S'il Vous Plaît";
 export const rsvpContact = "wedding@kenfaniandfirdaus.com";
 
 export const bankAccounts = [
-  "BCA · 1234 5678 90 a.n. Ken Fani",
-  "Mandiri · 0987 6543 21 a.n. Firdaus",
+  "Amplop Digital :",
+  "Seabank · 901400589344 a.n Ken Zahidah Fani",
+  "Dana · 0895422796544 a.n. Ken Zahidah Fani",
 ];
 
 // TypeScript interfaces for RSVP — ready to swap localStorage for Supabase
