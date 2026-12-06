@@ -17,6 +17,8 @@ import {
 
 interface ScrapbookMainProps {
   guestName: string;
+  onVideoPlay?: () => void;
+  onVideoPause?: () => void;
 }
 
 function getYouTubeEmbedUrl(url: string): string | null {
@@ -69,7 +71,7 @@ function PolaroidCard({
   );
 }
 
-export function ScrapbookMain({ guestName }: ScrapbookMainProps) {
+export function ScrapbookMain({ guestName, onVideoPlay, onVideoPause }: ScrapbookMainProps) {
   const youtubeEmbedUrl = storyVideo.src ? getYouTubeEmbedUrl(storyVideo.src) : null;
 
   return (
@@ -212,7 +214,7 @@ export function ScrapbookMain({ guestName }: ScrapbookMainProps) {
         </motion.div>
 
         {/* Personalized guest greeting */}
-        {guestName !== 'Honored Guest' && (
+        
           <motion.p
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
@@ -220,9 +222,9 @@ export function ScrapbookMain({ guestName }: ScrapbookMainProps) {
             className="mt-8 text-center text-sm italic"
             style={{ color: '#b6a48c', fontFamily: 'Georgia, serif' }}
           >
-            Dearest {guestName}, you are warmly invited ✉
+            Kepada teman teman, undangan hangat kami sampaikan ✉
           </motion.p>
-        )}
+        
       </section>
 
       {/* ══════════════════════════════════════
@@ -383,7 +385,7 @@ export function ScrapbookMain({ guestName }: ScrapbookMainProps) {
                   Akad &amp; Resepsi
                 </span>
                 <p
-                  className="text-[11px] tracking-[0.14em] uppercase"
+                  className="text-[11px] tracking-[0.14em] uppercase font-semibold"
                   style={{ color: '#FAF8F5', fontFamily: 'Georgia, serif' }}
                 >
                   Senin
@@ -395,13 +397,13 @@ export function ScrapbookMain({ guestName }: ScrapbookMainProps) {
                   21
                 </p>
                 <p
-                  className="text-[10px] mb-2"
+                  className="text-[10px] mb-2 font-semibold"
                   style={{ color: '#FAF8F5', fontFamily: 'serif' }}
                 >
                   Desember 2026
                 </p>
                 <p
-                  className="text-[9px] leading-snug"
+                  className="text-[9px] leading-snug font-semibold"
                   style={{ color: 'rgba(250, 248, 245, 0.92)', fontFamily: 'serif' }}
                 >
                   Pukul : 08.00 WIB
@@ -457,7 +459,7 @@ export function ScrapbookMain({ guestName }: ScrapbookMainProps) {
                   Walimatul Ursy
                 </span>
                 <p
-                  className="text-[11px] tracking-[0.12em] uppercase"
+                  className="text-[11px] tracking-[0.12em] uppercase font-semibold"
                   style={{ color: '#554B39', fontFamily: 'Georgia, serif' }}
                 >
                   Sabtu-Ahad
@@ -469,7 +471,7 @@ export function ScrapbookMain({ guestName }: ScrapbookMainProps) {
                   19-20
                 </p>
                 <p
-                  className="text-[10px]"
+                  className="text-[10px] font-semibold"
                   style={{ color: '#554B39', fontFamily: 'serif' }}
                 >
                   Desember 2026
@@ -624,6 +626,9 @@ export function ScrapbookMain({ guestName }: ScrapbookMainProps) {
                 playsInline
                 preload="metadata"
                 controlsList="nodownload"
+                onPlay={onVideoPlay}
+                onPause={onVideoPause}
+                onEnded={onVideoPause}
                 className="w-full h-full object-cover"
               >
                 <source src={storyVideo.src} type="video/mp4" />

@@ -231,7 +231,7 @@ export function EnvelopeCover({ guestName, onStartOpen, onOpen }: EnvelopeCoverP
                     className="text-[9px] tracking-[0.28em] uppercase"
                     style={{ color: '#CCDECB', fontFamily: 'var(--font-serif)' }}
                   >
-                    You&apos;ve Got Mail From
+                    Anda Mendapat Surat Dari
                   </p>
                   <p
                     className="text-base italic font-semibold"
@@ -309,7 +309,7 @@ export function EnvelopeCover({ guestName, onStartOpen, onOpen }: EnvelopeCoverP
                 className="text-[11px] tracking-[0.32em] uppercase font-medium"
                 style={{ color: '#FAF8F5', fontFamily: 'var(--font-serif)' }}
               >
-                {phase === 'closed' ? '✦  Click to Open  ✦' : 'Opening Invitation...'}
+                {phase === 'closed' ? '✦  Klik untuk Membuka  ✦' : 'Opening Invitation...'}
               </span>
             </motion.button>
           </div>

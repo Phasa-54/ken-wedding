@@ -172,7 +172,7 @@ export function RsvpSection({ guestName, onBack, inline = false }: RsvpSectionPr
             className="text-[11px] tracking-[0.25em] uppercase flex items-center gap-2 opacity-70 hover:opacity-100 transition-opacity cursor-pointer"
             style={{ color: '#b6a48c', fontFamily: 'serif' }}
           >
-            ← Go Back
+            ← Kembali
           </button>
         </div>
       )}
@@ -203,7 +203,7 @@ export function RsvpSection({ guestName, onBack, inline = false }: RsvpSectionPr
           </div>
 
           <p className="text-[9px] tracking-[0.4em] uppercase mt-4" style={{ color: '#b6a48c', fontFamily: 'serif' }}>
-            Kindly
+            Konfirmasi Kehadiran
           </p>
           <h2 className="text-3xl italic" style={{ color: '#C9A49A', fontFamily: 'Georgia, serif' }}>
             RSVP
@@ -231,14 +231,14 @@ export function RsvpSection({ guestName, onBack, inline = false }: RsvpSectionPr
                   className="block text-[10px] tracking-widest uppercase mb-2"
                   style={{ color: '#b6a48c', fontFamily: 'serif' }}
                 >
-                  Your Name
+                  Nama Anda
                 </label>
                 <input
                   type="text"
                   value={name}
                   onChange={(e) => setName(e.target.value)}
                   required
-                  placeholder="Enter your full name"
+                  placeholder="Masukkan nama lengkap Anda"
                   className="w-full border-b bg-transparent outline-none text-sm py-2 placeholder:opacity-40"
                   style={{
                     borderColor: '#C9A49A',
@@ -254,12 +254,12 @@ export function RsvpSection({ guestName, onBack, inline = false }: RsvpSectionPr
                   className="block text-[10px] tracking-widest uppercase mb-3"
                   style={{ color: '#b6a48c', fontFamily: 'serif' }}
                 >
-                  Will you attend?
+                  Apakah Anda akan hadir?
                 </label>
                 <div className="flex gap-3">
                   {[
-                    { label: '✓ Joyfully Accept', value: true },
-                    { label: '✗ Regretfully Decline', value: false },
+                    { label: '✓ Hadir', value: true },
+                    { label: '✗ Tidak Hadir', value: false },
                   ].map(({ label, value }) => (
                     <button
                       key={String(value)}
@@ -290,7 +290,7 @@ export function RsvpSection({ guestName, onBack, inline = false }: RsvpSectionPr
                     className="block text-[10px] tracking-widest uppercase mb-3"
                     style={{ color: '#b6a48c', fontFamily: 'serif' }}
                   >
-                    Number of Guests
+                    Jumlah Tamu
                   </label>
                   <div className="flex items-center gap-4">
                     <button
@@ -325,13 +325,13 @@ export function RsvpSection({ guestName, onBack, inline = false }: RsvpSectionPr
                   className="block text-[10px] tracking-widest uppercase mb-2"
                   style={{ color: '#b6a48c', fontFamily: 'serif' }}
                 >
-                  Wishes for the Couple
+                  Ucapan &amp; Doa untuk Mempelai
                 </label>
                 <textarea
                   value={wishes}
                   onChange={(e) => setWishes(e.target.value)}
                   rows={4}
-                  placeholder="Share your warmest wishes..."
+                  placeholder="Tuliskan ucapan dan doa terbaik Anda..."
                   className="w-full border bg-transparent outline-none text-sm p-3 resize-none placeholder:opacity-40"
                   style={{
                     borderColor: '#C9A49A',
@@ -366,7 +366,7 @@ export function RsvpSection({ guestName, onBack, inline = false }: RsvpSectionPr
                   letterSpacing: '0.3em',
                 }}
               >
-                {isSubmitting ? 'Sending RSVP...' : 'Send My RSVP ✦'}
+                {isSubmitting ? 'Mengirim RSVP...' : 'Kirim RSVP ✦'}
               </button>
 
               {/* 2 lines of bank account numbers below Send RSVP button */}
@@ -400,15 +400,15 @@ export function RsvpSection({ guestName, onBack, inline = false }: RsvpSectionPr
                 className="text-2xl italic text-center"
                 style={{ color: '#C9A49A', fontFamily: 'Georgia, serif' }}
               >
-                Thank you, {name}!
+                Terima kasih, {name}!
               </h3>
               <p
                 className="text-sm text-center opacity-80"
                 style={{ color: '#b6a48c', fontFamily: 'Georgia, serif' }}
               >
                 {attending
-                  ? `We can't wait to celebrate with you at ${couple.location}!`
-                  : "We'll miss you, but carry you in our hearts."}
+                  ? `Kami sangat menantikan kehadiran Anda di ${couple.location}!`
+                  : 'Doa dan restu Anda sangat berarti bagi kami.'}
               </p>
             </motion.div>
           )}
@@ -424,7 +424,7 @@ export function RsvpSection({ guestName, onBack, inline = false }: RsvpSectionPr
                 className="text-center text-[10px] tracking-widest uppercase py-3 opacity-70"
                 style={{ color: '#b6a48c', fontFamily: 'serif' }}
               >
-                Loading Guestbook Wishes...
+                Memuat Ucapan Tamu...
               </p>
             ) : (
               <>
@@ -433,7 +433,7 @@ export function RsvpSection({ guestName, onBack, inline = false }: RsvpSectionPr
                   className="w-full text-center text-[10px] tracking-widest uppercase py-3 transition-opacity hover:opacity-70 cursor-pointer"
                   style={{ color: '#b6a48c', fontFamily: 'serif' }}
                 >
-                  {showGuestbook ? '▲ Hide' : '▼ Show'} Guestbook Wishes ({entries.length})
+                  {showGuestbook ? '▲ Sembunyikan' : '▼ Lihat'} Ucapan Tamu ({entries.length})
                 </button>
 
                 <AnimatePresence>

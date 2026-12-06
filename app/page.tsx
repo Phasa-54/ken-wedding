@@ -14,6 +14,7 @@ function WeddingApp() {
   const [envelopeOpened, setEnvelopeOpened] = useState(false);
   const [isPlaying, setIsPlaying] = useState(false);
   const audioRef = useRef<HTMLAudioElement | null>(null);
+  const wasPlayingBeforeVideoRef = useRef(false);
 
   useEffect(() => {
     const audio = new Audio('/music/wedding-theme.mp3');
@@ -41,6 +42,23 @@ function WeddingApp() {
       audioRef.current?.pause();
       setIsPlaying(false);
     } else {
+      handleStartAudio();
+    }
+  };
+
+  const handleVideoPlay = () => {
+    if (isPlaying) {
+      wasPlayingBeforeVideoRef.current = true;
+      audioRef.current?.pause();
+      setIsPlaying(false);
+    } else {
+      wasPlayingBeforeVideoRef.current = false;
+    }
+  };
+
+  const handleVideoPause = () => {
+    if (wasPlayingBeforeVideoRef.current) {
+      wasPlayingBeforeVideoRef.current = false;
       handleStartAudio();
     }
   };
@@ -89,6 +107,8 @@ function WeddingApp() {
             <ScrapbookMain
               key="main"
               guestName={guestName}
+              onVideoPlay={handleVideoPlay}
+              onVideoPause={handleVideoPause}
             />
           )}
         </AnimatePresence>
