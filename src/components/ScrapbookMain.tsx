@@ -329,7 +329,7 @@ export function ScrapbookMain({ guestName, onVideoPlay, onVideoPause }: Scrapboo
                 className="text-[12px] font-semibold leading-snug mb-1.5"
                 style={{ color: '#554B39', fontFamily: 'Georgia, serif' }}
               >
-                Ken Zahidah Fani&apos;Immahiya
+                Ken Zahidah Fani&apos;Immaahiya
               </p>
               <p
                 className="text-[10px] leading-relaxed"
@@ -337,7 +337,7 @@ export function ScrapbookMain({ guestName, onVideoPlay, onVideoPause }: Scrapboo
               >
                 Putri dari
                 <br />
-                Bpk. Mohammad Isa (Alm.)
+                Bpk. Ir. Mohammad Isa (Alm.)
                 <br />
                 dan Ibu Tarwiasih
                 <br />
@@ -698,7 +698,7 @@ export function ScrapbookMain({ guestName, onVideoPlay, onVideoPause }: Scrapboo
       {/* ══════════════════════════════════════
           FOOTER MONOGRAM
       ══════════════════════════════════════ */}
-      <footer className="relative z-10 py-12 flex flex-col items-center gap-6 px-6">
+      <footer className="relative z-10 pt-12 pb-4 flex flex-col items-center gap-6 px-6">
         <PearlChain width={280} />
 
         <motion.div
@@ -806,6 +806,19 @@ export function ScrapbookMain({ guestName, onVideoPlay, onVideoPause }: Scrapboo
               Wassalamu&apos;alaikum Warahmatullahi Wabarakatuh.
             </p>
           </div>
+
+          <div className="pt-3 space-y-2.5 border-t" style={{ borderColor: 'rgba(182, 164, 140, 0.25)' }}>
+            <p
+              className="text-[11px] italic"
+              style={{ color: '#554B39', fontFamily: 'Georgia, serif' }}
+            >
+              Kami yang berbahagia,
+            </p>
+            <div className="grid grid-cols-2 gap-3 text-[10px] leading-relaxed" style={{ color: '#6E624B', fontFamily: 'serif' }}>
+              <p>Keluarga Bapak Paino dan Ibu Salinah</p>
+              <p>Keluarga Bapak Aan Khaeron dan Ibu Tarwiasih / Gowie Andegre</p>
+            </div>
+          </div>
         </motion.div>
         
 
@@ -815,6 +828,32 @@ export function ScrapbookMain({ guestName, onVideoPlay, onVideoPause }: Scrapboo
           <div className="h-px w-16" style={{ background: '#C9A49A' }} />
         </div>
       </footer>
+
+      {/* ══════════════════════════════════════
+          DOA SECTION (above RSVP)
+      ══════════════════════════════════════ */}
+      <section className="px-6 pt-2 pb-4 relative z-10">
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.2 }}
+          transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+          className="max-w-xs mx-auto px-2 py-2 text-center space-y-2.5"
+        >
+          <p
+            className="text-[11px] italic leading-relaxed"
+            style={{ color: '#554B39', fontFamily: 'Georgia, serif' }}
+          >
+            &ldquo;Semoga Allah SWT menghimpun yang terserak dari keduanya memberkati mereka berdua, meningkatkan kualitas keturunannya sebagai pembuka pintu rakhmat, sumber ilmu dan hikmah serta pemberi rasa aman bagi umat.&rdquo;
+          </p>
+          <p
+            className="text-[10px] leading-relaxed"
+            style={{ color: '#6E624B', fontFamily: 'serif' }}
+          >
+            (Doa Nabi Muhammad SAW, pada pernikahan putrinya Fatimah Az Zahra dengan Ali bin Abi Thalib)
+          </p>
+        </motion.div>
+      </section>
 
       {/* ══════════════════════════════════════
           RSVP SECTION (inline at the very bottom)

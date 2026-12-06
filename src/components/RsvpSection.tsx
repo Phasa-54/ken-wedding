@@ -407,7 +407,7 @@ export function RsvpSection({ guestName, onBack, inline = false }: RsvpSectionPr
                 style={{ color: '#b6a48c', fontFamily: 'Georgia, serif' }}
               >
                 {attending
-                  ? `Kami sangat menantikan kehadiran Anda di ${couple.location}!`
+                  ? `Kami sangat menantikan kehadiran Anda di pernikahan kami!`
                   : 'Doa dan restu Anda sangat berarti bagi kami.'}
               </p>
             </motion.div>

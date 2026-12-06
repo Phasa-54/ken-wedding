@@ -3,11 +3,7 @@ import './globals.css';
 
 const siteUrl =
   process.env.NEXT_PUBLIC_SITE_URL ||
-  (process.env.VERCEL_PROJECT_PRODUCTION_URL
-    ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
-    : process.env.VERCEL_URL
-      ? `https://${process.env.VERCEL_URL}`
-      : 'http://localhost:3000');
+  'https://ken-firdaus-wedding.phasapps.web.id';
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -34,7 +30,7 @@ export const metadata: Metadata = {
     title: 'The Wedding of Ken Fani & Firdaus',
     description:
       'Senin, 21 Desember 2026 · Purbalingga, Indonesia. Buka undangan digital kami.',
-    images: ['/images/pic-1.png'],
+    images: ['/images/wangsaf.png'],
   },
 };
 

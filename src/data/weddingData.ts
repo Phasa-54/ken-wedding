@@ -78,13 +78,20 @@ export const storyMilestones = [
   },
 ];
 
+export const countdownPhotos = [
+  "/images/ijo1.png",
+  "/images/ijo2.png",
+];
+
 export const rsvpDeadline = "Répondez S'il Vous Plaît";
 export const rsvpContact = "wedding@kenfaniandfirdaus.com";
 
 export const bankAccounts = [
-  "Amplop Digital :",
-  "Seabank · 901400589344 a.n Ken Zahidah Fani",
-  "Dana · 0895422796544 a.n. Ken Zahidah Fani",
+  "Tanpa mengurangi rasa hormat, bagi Bapak/Ibu/Saudara/i yang ingin memberikan tanda kasih untuk kami, dapat melalui:",
+  "-",
+  "Seabank · 901400589344",
+  "Dana · 0895422796544",
+  "a.n. Ken Zahidah Fani'Immaahiya",
 ];
 
 // TypeScript interfaces for RSVP — ready to swap localStorage for Supabase

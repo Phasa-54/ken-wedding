@@ -3,7 +3,7 @@
 import { useEffect, useState } from 'react';
 import Image from 'next/image';
 import { motion } from 'framer-motion';
-import { couple } from '@/data/weddingData';
+import { couple, countdownPhotos } from '@/data/weddingData';
 
 interface TimeLeft {
   days: number;
@@ -115,6 +115,63 @@ export function CountdownOverlay({ onBack, inline = false }: CountdownOverlayPro
           >
             {couple.weddingDateFormatted}
           </p>
+        </div>
+
+        {/* Two framed photos between wedding date and countdown */}
+        <div className="grid grid-cols-2 gap-4 w-full max-w-xs mb-6">
+          {countdownPhotos.slice(0, 2).map((src, i) => (
+            <motion.div
+              key={src + i}
+              initial={{ opacity: 0, y: 18, scale: 0.96 }}
+              whileInView={{ opacity: 1, y: 0, scale: 1 }}
+              viewport={{ once: true, amount: 0.2 }}
+              transition={{ delay: i * 0.1, duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+              className="relative"
+            >
+              {/* Peony ornament peeking from behind top-left (i=0) or top-right (i=1) */}
+              <Image
+                src="/images/ornaments/peony%201.png"
+                alt=""
+                aria-hidden="true"
+                width={100}
+                height={100}
+                className={`absolute -top-5 w-20 h-auto pointer-events-none select-none z-0 opacity-90 ${
+                  i === 0 ? '-left-6 -scale-x-100' : '-right-6'
+                }`}
+                style={{ filter: 'drop-shadow(0 4px 8px rgba(85, 75, 57, 0.14))' }}
+              />
+              {/* Peony ornament peeking from behind bottom-left (i=0) or bottom-right (i=1) */}
+              <Image
+                src="/images/ornaments/peony%201.png"
+                alt=""
+                aria-hidden="true"
+                width={100}
+                height={100}
+                className={`absolute -bottom-5 w-20 h-auto pointer-events-none select-none z-0 opacity-90 ${
+                  i === 0 ? '-left-6 -scale-x-100' : '-right-6'
+                }`}
+                style={{ filter: 'drop-shadow(0 4px 8px rgba(85, 75, 57, 0.14))' }}
+              />
+              <div
+                className="p-1.5 relative z-10"
+                style={{
+                  background: 'rgba(250, 248, 245, 0.85)',
+                  border: '1px solid rgba(201, 164, 154, 0.55)',
+                  boxShadow: '0 6px 18px rgba(182, 164, 140, 0.12)',
+                }}
+              >
+                <div className="relative w-full overflow-hidden" style={{ aspectRatio: '4/5' }}>
+                  <Image
+                    src={src}
+                    alt={`${couple.groomName} & ${couple.brideName}`}
+                    fill
+                    className="object-cover"
+                    sizes="(max-width: 480px) 150px, 160px"
+                  />
+                </div>
+              </div>
+            </motion.div>
+          ))}
         </div>
 
         {/* Countdown grid */}
