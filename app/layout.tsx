@@ -9,18 +9,19 @@ export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: 'Ken Fani & Firdaus Wedding',
   description:
-    'Dengan memohon rahmat dan ridho Allah SWT, kami mengundang Bapak/Ibu/Saudara/i untuk menghadiri pernikahan Ken Zahidah Fani\'Immahiya & Firdaus Cahyatun Nufus pada 21 Desember 2026 di Purbalingga.',
+    'Dengan memohon rahmat dan ridho Allah SWT, kami mengundang Bapak/Ibu/Saudara/i untuk menghadiri pernikahan Ken Fani & Firdaus pada 21 Desember 2026.',
   openGraph: {
+    siteName: 'Ken Fani & Firdaus Wedding',
     title: 'The Wedding of Ken Fani & Firdaus',
     description:
-      'Senin, 21 Desember 2026 · Purbalingga, Indonesia.',
+      'Senin, 21 Desember 2026 · Purbalingga, Indonesia. Kami mengundang Anda untuk menghadiri hari bahagia kami.',
     type: 'website',
     locale: 'id_ID',
     images: [
       {
         url: '/images/wangsaf.png',
-        width: 1200,
-        height: 630,
+        width: 810,
+        height: 601,
         alt: 'Ken Fani & Firdaus Wedding Invitation',
       },
     ],
@@ -29,7 +30,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: 'The Wedding of Ken Fani & Firdaus',
     description:
-      'Senin, 21 Desember 2026 · Purbalingga, Indonesia. Buka undangan digital kami.',
+      'Senin, 21 Desember 2026 · Purbalingga, Indonesia. Kami mengundang Anda untuk menghadiri hari bahagia kami.',
     images: ['/images/wangsaf.png'],
   },
 };
