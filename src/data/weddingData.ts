@@ -41,7 +41,7 @@ export const storyVideo = {
   // Isi dengan URL publik Cloudflare R2 (mis. "https://pub-xxxx.r2.dev/our-story.mp4")
   // atau set NEXT_PUBLIC_STORY_VIDEO_URL di .env.local / Vercel Environment Variables
   src: "https://r2.phasapps.web.id/videos/ken-wedding.mp4",
-  poster: "", // Opsional: "/images/video-cover.jpg"
+  poster: "/images/thumbnail.png", // Opsional: "/images/video-cover.jpg"
   caption: "Our Story Film",
 };
 

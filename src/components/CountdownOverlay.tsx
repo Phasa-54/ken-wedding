@@ -45,10 +45,10 @@ export function CountdownOverlay({ onBack, inline = false }: CountdownOverlayPro
 
   return (
     <motion.div
-      initial={{ opacity: 0, y: 30 }}
+      initial={{ opacity: 0, y: 24 }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true }}
-      transition={{ duration: 0.5 }}
+      viewport={{ once: true, amount: 0.15 }}
+      transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
       className={`${inline ? 'py-12' : 'min-h-screen'} flex flex-col relative overflow-hidden`}
       style={{ background: '#CCDECB' }}
     >
@@ -122,9 +122,10 @@ export function CountdownOverlay({ onBack, inline = false }: CountdownOverlayPro
           {units.map(({ label, value }, i) => (
             <motion.div
               key={label}
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: i * 0.1 + 0.2 }}
+              initial={{ opacity: 0, y: 20, scale: 0.96 }}
+              whileInView={{ opacity: 1, y: 0, scale: 1 }}
+              viewport={{ once: true, amount: 0.2 }}
+              transition={{ delay: i * 0.08, duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
               className="flex flex-col items-center justify-center py-6 px-4 relative"
               style={{
                 background: 'rgba(250, 248, 245, 0.72)',
@@ -136,16 +137,12 @@ export function CountdownOverlay({ onBack, inline = false }: CountdownOverlayPro
               <span className="absolute top-1.5 left-1.5 text-[8px]" style={{ color: '#C9A49A' }}>✦</span>
               <span className="absolute top-1.5 right-1.5 text-[8px]" style={{ color: '#C9A49A' }}>✦</span>
 
-              <motion.span
-                key={value}
-                initial={{ y: -10, opacity: 0 }}
-                animate={{ y: 0, opacity: 1 }}
-                transition={{ duration: 0.3 }}
+              <span
                 className="text-5xl font-bold tabular-nums"
                 style={{ color: '#b6a48c', fontFamily: 'Georgia, serif' }}
               >
                 {String(value).padStart(2, '0')}
-              </motion.span>
+              </span>
               <span
                 className="text-[9px] tracking-[0.3em] uppercase mt-2 font-semibold"
                 style={{ color: '#C9A49A', fontFamily: 'serif' }}

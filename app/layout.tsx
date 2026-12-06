@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import './globals.css';
 
 export const metadata: Metadata = {
-  title: 'Ken Fani & Firdaus — Wedding Invitation',
+  title: 'Ken Fani & Firdaus Wedding',
   description:
     'You are warmly invited to celebrate the marriage of Ken Fani and Firdaus at Purbalingga, Indonesia on 21 · 12 · 26.',
   openGraph: {

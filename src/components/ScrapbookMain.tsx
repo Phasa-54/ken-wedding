@@ -37,10 +37,10 @@ function PolaroidCard({
 }) {
   return (
     <motion.div
-      initial={{ opacity: 0, y: 30, rotate: tilt - 5 }}
+      initial={{ opacity: 0, y: 24, rotate: tilt - 4 }}
       whileInView={{ opacity: 1, y: 0, rotate: tilt }}
-      transition={{ duration: 0.7, delay, ease: [0.25, 0.46, 0.45, 0.94] }}
-      viewport={{ once: true, margin: '-40px' }}
+      transition={{ duration: 0.55, delay, ease: [0.22, 1, 0.36, 1] }}
+      viewport={{ once: true, amount: 0.15 }}
       className="relative"
       style={{
         background: '#FAF8F5',
@@ -239,7 +239,13 @@ export function ScrapbookMain({ guestName }: ScrapbookMainProps) {
         <PearlChain width={280} className="mx-auto mb-5" />
 
         {/* Horizontal watercolor floral crown */}
-        <div className="flex justify-center mb-3 pointer-events-none select-none">
+        <motion.div
+          initial={{ opacity: 0, y: 18, scale: 0.96 }}
+          whileInView={{ opacity: 1, y: 0, scale: 1 }}
+          viewport={{ once: true, amount: 0.2 }}
+          transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+          className="flex justify-center mb-3 pointer-events-none select-none"
+        >
           <Image
             src="/images/ornaments/watercolor%20rose.png"
             alt=""
@@ -249,40 +255,49 @@ export function ScrapbookMain({ guestName }: ScrapbookMainProps) {
             className="w-48 h-auto opacity-95"
             style={{ filter: 'drop-shadow(0 4px 10px rgba(182, 164, 140, 0.15))' }}
           />
-        </div>
+        </motion.div>
 
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          className="flex flex-col gap-5"
-        >
-          <p
-            className="text-center text-[9px] tracking-[0.4em] uppercase"
-            style={{ color: '#b6a48c', fontFamily: 'serif' }}
+        <div className="flex flex-col gap-5">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+            className="flex flex-col gap-4"
           >
-            Save the Date
-          </p>
+            <p
+              className="text-center text-[9px] tracking-[0.4em] uppercase"
+              style={{ color: '#b6a48c', fontFamily: 'serif' }}
+            >
+              Save the Date
+            </p>
 
-          {/* Islamic Greeting & Intro */}
-          <div className="text-center space-y-2.5 px-1">
-            <p
-              className="text-xs italic font-semibold"
-              style={{ color: '#554B39', fontFamily: 'Georgia, serif' }}
-            >
-              Assalamu&apos;alaikum Warahmatullahi Wabarakatuh.
-            </p>
-            <p
-              className="text-[11px] leading-relaxed"
-              style={{ color: '#6E624B', fontFamily: 'serif' }}
-            >
-              Dengan memohon rahmat dan ridho Allah SWT, kami mengundang
-              Bapak/Ibu/Saudara/i untuk menghadiri pernikahan putra-putri kami,
-            </p>
-          </div>
+            {/* Islamic Greeting & Intro */}
+            <div className="text-center space-y-2.5 px-1">
+              <p
+                className="text-xs italic font-semibold"
+                style={{ color: '#554B39', fontFamily: 'Georgia, serif' }}
+              >
+                Assalamu&apos;alaikum Warahmatullahi Wabarakatuh.
+              </p>
+              <p
+                className="text-[11px] leading-relaxed"
+                style={{ color: '#6E624B', fontFamily: 'serif' }}
+              >
+                Dengan memohon rahmat dan ridho Allah SWT, kami mengundang
+                Bapak/Ibu/Saudara/i untuk menghadiri pernikahan putra-putri kami,
+              </p>
+            </div>
+          </motion.div>
 
           {/* Couple & Parents Two-Column */}
-          <div className="grid grid-cols-[1fr_auto_1fr] items-stretch gap-3 py-2">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.55, delay: 0.05, ease: [0.22, 1, 0.36, 1] }}
+            className="grid grid-cols-[1fr_auto_1fr] items-stretch gap-3 py-2"
+          >
             <div className="text-center flex flex-col justify-start">
               <p
                 className="text-[12px] font-semibold leading-snug mb-1.5"
@@ -327,7 +342,7 @@ export function ScrapbookMain({ guestName }: ScrapbookMainProps) {
                 / Gowie Andegre
               </p>
             </div>
-          </div>
+          </motion.div>
 
           <p
             className="text-center text-[11px]"
@@ -337,7 +352,13 @@ export function ScrapbookMain({ guestName }: ScrapbookMainProps) {
           </p>
 
           {/* Event Cards with Center Icons */}
-          <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-2.5">
+          <motion.div
+            initial={{ opacity: 0, y: 24, scale: 0.97 }}
+            whileInView={{ opacity: 1, y: 0, scale: 1 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+            className="grid grid-cols-[1fr_auto_1fr] items-center gap-2.5"
+          >
             {/* Akad & Resepsi Card */}
             <div
               className="p-1.5 rounded-xl"
@@ -455,13 +476,17 @@ export function ScrapbookMain({ guestName }: ScrapbookMainProps) {
                 </p>
               </div>
             </div>
-          </div>
+          </motion.div>
 
           {/* Venue Address Footer */}
 
 
           {/* Venue Card */}
-          <div
+          <motion.div
+            initial={{ opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
             className="p-6 relative mt-2"
             style={{ background: '#CCDECB', border: '1px solid rgba(182, 164, 140, 0.25)' }}
           >
@@ -486,11 +511,17 @@ export function ScrapbookMain({ guestName }: ScrapbookMainProps) {
                 <MapPin size={10} />
                 Open in Maps
               </a>
-            </div> 
-          </div>
+            </div>
+          </motion.div>
 
           {/* Dress Code */}
-          <div className="pt-2 text-center flex flex-col items-center">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+            className="pt-2 text-center flex flex-col items-center"
+          >
             <p className="text-[9px] tracking-widest uppercase mb-2" style={{ color: '#b6a48c', fontFamily: 'serif' }}>
               Dress Code
             </p>
@@ -498,8 +529,15 @@ export function ScrapbookMain({ guestName }: ScrapbookMainProps) {
               {dressCode.label}
             </p>
             <div className="flex flex-wrap justify-center gap-3">
-              {dressCode.palette.map((swatch) => (
-                <div key={swatch.name} className="flex flex-col items-center gap-1.5">
+              {dressCode.palette.map((swatch, idx) => (
+                <motion.div
+                  key={swatch.name}
+                  initial={{ opacity: 0, scale: 0.85 }}
+                  whileInView={{ opacity: 1, scale: 1 }}
+                  viewport={{ once: true, amount: 0.2 }}
+                  transition={{ delay: idx * 0.05, duration: 0.35 }}
+                  className="flex flex-col items-center gap-1.5"
+                >
                   <div
                     className="w-10 h-10 rounded-full"
                     style={{
@@ -511,11 +549,11 @@ export function ScrapbookMain({ guestName }: ScrapbookMainProps) {
                   <span className="text-[8px] text-center leading-tight" style={{ color: '#b6a48c', fontFamily: 'serif', maxWidth: 44 }}>
                     {swatch.name}
                   </span>
-                </div>
+                </motion.div>
               ))}
             </div>
-          </div>
-        </motion.div>
+          </motion.div>
+        </div>
       </section>
 
       {/* ══════════════════════════════════════
@@ -524,7 +562,13 @@ export function ScrapbookMain({ guestName }: ScrapbookMainProps) {
       <section className="px-6 py-10 relative z-10 overflow-hidden">
         <PearlChain width={280} className="mx-auto mb-6" />
 
-        <div className="text-center mb-6">
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.2 }}
+          transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+          className="text-center mb-6"
+        >
           <Image
             src="/images/ornaments/peony%201.png"
             alt=""
@@ -546,14 +590,14 @@ export function ScrapbookMain({ guestName }: ScrapbookMainProps) {
           >
             Our Story
           </h2>
-        </div>
+        </motion.div>
 
         {/* Video placeholder / player at the top before polaroid photos */}
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
+          initial={{ opacity: 0, y: 24, scale: 0.98 }}
+          whileInView={{ opacity: 1, y: 0, scale: 1 }}
+          viewport={{ once: true, amount: 0.2 }}
+          transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
           className="p-2.5 rounded-[2px] mb-8"
           style={{
             background: '#FAF8F5',
@@ -652,7 +696,13 @@ export function ScrapbookMain({ guestName }: ScrapbookMainProps) {
       <footer className="relative z-10 py-12 flex flex-col items-center gap-6 px-6">
         <PearlChain width={280} />
 
-        <div className="relative flex items-center justify-center">
+        <motion.div
+          initial={{ opacity: 0, scale: 0.94, y: 18 }}
+          whileInView={{ opacity: 1, scale: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.2 }}
+          transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+          className="relative flex items-center justify-center"
+        >
           <Image
             src="/images/ornaments/dusty%20rose.png"
             alt=""
@@ -664,9 +714,15 @@ export function ScrapbookMain({ guestName }: ScrapbookMainProps) {
           <div className="relative z-10">
             <WaxSeal monogram={couple.monogram} size={80} color="#C9A49A" accentColor="#FAF8F5" />
           </div>
-        </div>
+        </motion.div>
 
-        <div className="text-center">
+        <motion.div
+          initial={{ opacity: 0, y: 18 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.2 }}
+          transition={{ duration: 0.5, delay: 0.05, ease: [0.22, 1, 0.36, 1] }}
+          className="text-center"
+        >
           <p
             className="text-2xl italic"
             style={{ color: '#C9A49A', fontFamily: 'Georgia, serif' }}
@@ -679,9 +735,13 @@ export function ScrapbookMain({ guestName }: ScrapbookMainProps) {
           >
             {couple.weddingDateFormatted} · {couple.location}
           </p>
-        </div>
+        </motion.div>
 
-        <div
+        <motion.div
+          initial={{ opacity: 0, y: 24 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.15 }}
+          transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
           className="max-w-xs mx-auto px-5 py-6 rounded-sm text-center space-y-3"
           style={{
             background: 'rgba(255, 255, 255, 0.55)',
@@ -741,7 +801,7 @@ export function ScrapbookMain({ guestName }: ScrapbookMainProps) {
               Wassalamu&apos;alaikum Warahmatullahi Wabarakatuh.
             </p>
           </div>
-        </div>
+        </motion.div>
         
 
         <div className="flex items-center gap-4 opacity-50">
