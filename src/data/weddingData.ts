@@ -89,7 +89,7 @@ export const rsvpContact = "wedding@kenfaniandfirdaus.com";
 export const bankAccounts = [
   "Tanpa mengurangi rasa hormat, bagi Bapak/Ibu/Saudara/i yang ingin memberikan tanda kasih untuk kami, dapat melalui:",
   "-",
-  "Seabank · 901400589344",
+  "Bank Jago · 100410197013",
   "Dana · 0895422796544",
   "a.n. Ken Zahidah Fani'Immaahiya",
 ];
